@@ -1,0 +1,174 @@
+/* Amber Greet — тёплое янтарное стекло */
+@define-color amber #F5A05A;
+@define-color amber_dim rgba(245, 160, 90, 0.18);
+@define-color fg #F4E7DA;
+@define-color fg_dim #BFA894;
+@define-color glass rgba(26, 17, 12, 0.62);
+@define-color edge rgba(245, 160, 90, 0.22);
+@define-color err #FF8A7A;
+
+window.greet {
+  background: #120c09;
+  color: @fg;
+  font-family: "Rubik", "Inter", sans-serif;
+  font-size: 15px;
+}
+
+.icon {
+  font-family: "Material Symbols Rounded";
+  font-size: 20px;
+  font-weight: 400;
+}
+
+.clock {
+  font-size: 112px;
+  font-weight: 300;
+  letter-spacing: -2px;
+  color: @fg;
+  text-shadow: 0 4px 30px rgba(0, 0, 0, 0.45);
+}
+.date {
+  font-size: 22px;
+  color: @fg_dim;
+  margin-top: -6px;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.5);
+}
+
+.card {
+  background: @glass;
+  border: 1px solid @edge;
+  border-radius: 28px;
+  padding: 34px 34px 18px;
+  min-width: 380px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.45), inset 0 1px rgba(255, 220, 190, 0.06);
+  transition: box-shadow 300ms ease, border-color 300ms ease;
+}
+.card.busy { border-color: alpha(@amber, 0.55); }
+.card.welcome { border-color: @amber; box-shadow: 0 0 80px alpha(@amber, 0.35); }
+.card.shake { animation: shake 420ms ease-in-out; }
+@keyframes shake {
+  0%, 100% { margin-left: 0; margin-right: 0; }
+  20% { margin-left: 24px; margin-right: 0; }
+  40% { margin-left: 0; margin-right: 20px; }
+  60% { margin-left: 14px; margin-right: 0; }
+  80% { margin-left: 0; margin-right: 8px; }
+}
+
+.avatar {
+  min-width: 96px;
+  min-height: 96px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #F5A05A, #C46A2E);
+  color: #2B1A0E;
+  font-size: 44px;
+  font-weight: 600;
+  box-shadow: 0 8px 28px rgba(245, 160, 90, 0.30), 0 0 0 4px rgba(245, 160, 90, 0.14);
+  margin-bottom: 14px;
+}
+
+button.name-btn {
+  background: none;
+  border: none;
+  box-shadow: none;
+  padding: 2px 12px;
+  border-radius: 10px;
+  margin-bottom: 22px;
+}
+button.name-btn:hover:not(:disabled) { background: @amber_dim; }
+button.name-btn:disabled { opacity: 1; }
+.name { font-size: 24px; font-weight: 500; color: @fg; }
+
+.pw-row { margin-bottom: 6px; }
+entry.pw, passwordentry.pw {
+  background: rgba(10, 6, 4, 0.55);
+  color: @fg;
+  caret-color: @amber;
+  border: 1px solid rgba(245, 160, 90, 0.18);
+  border-radius: 16px;
+  min-height: 48px;
+  padding: 0 14px;
+  font-size: 17px;
+  box-shadow: none;
+  outline: none;
+}
+passwordentry.pw:focus-within {
+  border-color: alpha(@amber, 0.75);
+  box-shadow: 0 0 0 3px alpha(@amber, 0.16);
+}
+passwordentry.pw > text > placeholder { color: rgba(191, 168, 148, 0.55); }
+passwordentry.pw image { color: @fg_dim; }
+
+button.go {
+  min-width: 48px;
+  min-height: 48px;
+  padding: 0;
+  border-radius: 16px;
+  background: @amber;
+  color: #2B1A0E;
+  border: none;
+  box-shadow: 0 6px 20px alpha(@amber, 0.28);
+}
+button.go:hover { background: #FFB474; }
+button.go:active { background: #E08A44; }
+button.go:disabled { background: alpha(@amber, 0.4); }
+button.go .icon { font-size: 24px; font-weight: 600; }
+
+.status { min-height: 30px; }
+.caps { color: @amber; font-size: 13px; margin-top: 8px; }
+.msg { color: @fg_dim; font-size: 14px; margin-top: 8px; }
+.msg.error { color: @err; }
+
+.bottom { padding: 0 28px 24px; }
+
+button.chip, menubutton.chip > button {
+  background: @glass;
+  border: 1px solid @edge;
+  border-radius: 999px;
+  color: @fg;
+  padding: 6px 16px 6px 12px;
+  min-height: 0;
+  box-shadow: none;
+}
+button.chip:hover, menubutton.chip > button:hover { background: rgba(60, 38, 24, 0.75); }
+.chip .icon { color: @amber; font-size: 18px; }
+
+button.round {
+  background: @glass;
+  border: 1px solid @edge;
+  border-radius: 999px;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0;
+  color: @fg;
+  box-shadow: none;
+  transition: background 200ms ease;
+}
+button.round:hover { background: rgba(60, 38, 24, 0.8); color: @amber; }
+button.round.armed { background: @amber; color: #2B1A0E; border-color: @amber; }
+.power-hint { color: @amber; margin-right: 8px; font-size: 14px; }
+
+popover.menu-pop > contents {
+  background: rgba(26, 17, 12, 0.94);
+  border: 1px solid @edge;
+  border-radius: 16px;
+  padding: 6px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+popover.menu-pop > arrow { background: none; border: none; }
+button.menu-item {
+  background: none;
+  border: none;
+  box-shadow: none;
+  color: @fg;
+  border-radius: 10px;
+  padding: 8px 14px;
+  min-width: 200px;
+}
+button.menu-item:hover { background: @amber_dim; color: @amber; }
+
+tooltip {
+  background: rgba(26, 17, 12, 0.95);
+  border: 1px solid @edge;
+  border-radius: 10px;
+  color: @fg;
+}

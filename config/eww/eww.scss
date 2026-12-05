@@ -1,0 +1,531 @@
+// ─── Amber glass palette ───────────────────────────────────
+@import "theme";          // $accent и др. — генерирует Amber Panel → Райс → Акцент (theme.scss)
+$accent-soft: rgba($accent, 0.16);
+$accent-dim:  rgba($accent, 0.30);
+$glass:       rgba(30, 20, 14, 0.58);   // warm dark brown, translucent (Hyprland blurs behind)
+$glass-hover: rgba(48, 32, 22, 0.70);
+$edge:        rgba($accent, 0.18);
+$fg:          #F4E7DA;
+$fg-dim:      rgba(244, 231, 218, 0.60);
+$fg-faint:    rgba(244, 231, 218, 0.28);
+$warn:        #FF6B57;
+$on-accent:   #2B1A0E;
+
+* {
+  all: unset;
+  font-family: "Google Sans Flex", "Adwaita Sans", "Noto Sans", sans-serif;
+  font-size: 13px;
+  color: $fg;
+}
+
+window { background: transparent; }
+
+.bar { margin: 0 10px; }
+
+// glass block
+.pill {
+  background-color: $glass;
+  border: 1px solid $edge;
+  border-radius: 16px;
+  padding: 0 14px;
+  min-height: 36px;
+  box-shadow: inset 0 1px 0 rgba(255, 220, 190, 0.06);
+}
+
+.icon {
+  font-family: "Material Symbols Rounded";
+  font-size: 18px;
+}
+
+tooltip {
+  background-color: rgba(30, 20, 14, 0.92);
+  border: 1px solid $edge;
+  border-radius: 10px;
+  padding: 6px 10px;
+  label { font-size: 12px; }
+}
+
+// ─── workspaces ───
+.ws { padding: 0 8px; }
+.ws-btn {
+  min-width: 24px;
+  min-height: 24px;
+  border-radius: 12px;
+  label { font-size: 11px; font-weight: 600; color: $fg-faint; }
+  transition: all 200ms ease;
+  &:hover { background-color: $accent-soft; }
+  &.occupied { label { color: $fg; } }
+  &.active {
+    min-width: 38px;
+    background-color: $accent;
+    label { color: $on-accent; font-weight: 700; }
+  }
+}
+
+// ─── media ───
+.media {
+  padding: 0 12px 0 5px;
+  &.playing { border-color: $accent-dim; }
+}
+.mini-cover {
+  min-width: 26px; min-height: 26px;
+  border-radius: 9px;
+  background-color: $accent-soft;
+  background-size: cover;
+  background-position: center;
+  .mini-ph { font-size: 15px; color: $accent; }
+}
+progress.mini-prog, .mini-prog {
+  trough { min-height: 2px; border-radius: 2px; background-color: rgba(255, 220, 190, 0.10); }
+  progress { min-height: 2px; border-radius: 2px; background-color: $accent; }
+}
+.media-btn {
+  border-radius: 12px;
+  padding: 2px;
+  .icon { font-size: 18px; color: $fg-dim; }
+  &:hover .icon { color: $accent; }
+  &.play {
+    background-color: $accent-soft;
+    min-width: 26px;
+    min-height: 26px;
+    .icon { color: $accent; }
+  }
+}
+.media-title { color: $fg-dim; }
+
+// ─── clock ───
+.clock { padding: 0 18px; }
+.time { font-size: 14px; font-weight: 700; color: $accent; }
+.dot  { color: $fg-faint; }
+.date { color: $fg-dim; }
+
+// ─── resources ───
+.ring {
+  min-width: 24px;
+  min-height: 24px;
+  color: $accent;
+  background-color: $accent-soft;
+  &.warn { color: $warn; }
+}
+.ring-icon { font-size: 13px; color: $fg; }
+.res-val { font-weight: 600; min-width: 18px; }
+.res-sub {
+  font-size: 11px;
+  color: $fg-dim;
+  &.warn { color: $warn; font-weight: 700; }
+}
+
+// ─── local LLM ───
+
+// ─── weather ───
+.weather .icon { color: $accent; }
+
+// ─── status (kb / volume / net / vpn) ───
+.kb label {
+  font-size: 11px;
+  font-weight: 700;
+  color: $accent;
+  background-color: $accent-soft;
+  border-radius: 8px;
+  padding: 2px 6px;
+}
+.vol { .icon { color: $fg; } &.muted { .icon, label { color: $fg-faint; } } }
+.bat { background: transparent; border: none; padding: 0; .icon { color: $fg; }
+  &.charging .icon { color: $accent; }
+  &.low { .icon, label { color: $warn; } } }
+.net {
+  &.ethernet .icon, &.wifi .icon { color: $fg; }
+  &.none .icon { color: $warn; }
+}
+.vpn {
+  &.on .icon  { color: $accent; }
+  &.off .icon { color: $fg-faint; }
+}
+
+// ─── tray ───
+.tray { padding: 0 12px; }
+
+// ─── bar: media title button & bell ───
+.media-title-btn:hover .media-title { color: $accent; }
+.clock:hover { background-color: $glass-hover; }
+.bell {
+  padding: 0 12px;
+  .icon { color: $fg-dim; }
+  .bell-count {
+    font-size: 11px; font-weight: 700;
+    color: $on-accent; background-color: $accent;
+    border-radius: 9px; padding: 0 6px; min-width: 8px;
+  }
+  &.has .icon { color: $accent; }
+  &.dnd .icon { color: $fg-faint; }
+  &:hover { background-color: $glass-hover; }
+}
+
+// ═════════════ popups (shared) ═════════════
+$popup-bg: rgba(28, 19, 13, 0.72);
+$card:     rgba(255, 220, 190, 0.05);
+$card-hi:  rgba(255, 220, 190, 0.09);
+
+.popup {
+  background-color: $popup-bg;
+  border: 1px solid $edge;
+  border-radius: 22px;
+  padding: 18px;
+  box-shadow: inset 0 1px 0 rgba(255, 220, 190, 0.07);
+}
+.card {
+  background-color: $card;
+  border-radius: 16px;
+  padding: 10px 14px;
+}
+.icon.big { font-size: 40px; color: $fg-faint; }
+
+// ─── center: header ───
+.c-time   { font-size: 34px; font-weight: 700; color: $accent; }
+.c-date   { font-size: 13px; color: $fg; }
+.c-uptime { font-size: 11px; color: $fg-dim; margin-top: 2px; }
+.pw-btn {
+  min-width: 36px; min-height: 36px;
+  border-radius: 12px;
+  background-color: $card;
+  .icon { font-size: 18px; color: $fg-dim; }
+  &:hover { background-color: $card-hi; .icon { color: $fg; } }
+  &.poweroff:hover .icon { color: $warn; }
+  &.confirm { background-color: $warn; .icon { color: $on-accent; } }
+}
+.confirm-row {
+  background-color: rgba(255, 107, 87, 0.12);
+  border: 1px solid rgba(255, 107, 87, 0.35);
+  border-radius: 14px;
+  padding: 8px 10px 8px 14px;
+  label { color: $fg; }
+  .cf-yes { background-color: $warn; color: $on-accent; font-weight: 700; border-radius: 10px; padding: 4px 14px; }
+  .cf-no  { background-color: $card-hi; border-radius: 10px; padding: 4px 12px; }
+}
+
+// ─── center: quick tiles ───
+.qtile {
+  background-color: $card;
+  border-radius: 16px;
+  padding: 10px 12px;
+  min-height: 62px;
+  .icon { font-size: 20px; color: $fg-dim; }
+  .qt-label { font-size: 12px; font-weight: 600; color: $fg; }
+  .qt-sub { font-size: 10px; color: $fg-dim; }
+  &:hover { background-color: $card-hi; }
+  &.active {
+    background-color: $accent;
+    .icon, .qt-label { color: $on-accent; }
+    .qt-sub { color: rgba(43, 26, 14, 0.7); }
+  }
+}
+
+// ─── center: sliders ───
+.slider-row {
+  .sl-icon .icon { font-size: 20px; color: $accent; }
+  .sl-val { font-size: 11px; color: $fg-dim; min-width: 36px; }
+  &.muted .sl-icon .icon { color: $fg-faint; }
+}
+scale.slider, scale.m-progress {
+  trough {
+    background-color: rgba(255, 220, 190, 0.10);
+    border-radius: 8px;
+    min-height: 8px;
+  }
+  highlight {
+    background-color: $accent;
+    border-radius: 8px;
+  }
+  slider {
+    background-color: $fg;
+    border-radius: 50%;
+    min-width: 14px; min-height: 14px;
+    margin: -3px 0;
+  }
+}
+.slider-row.muted scale highlight { background-color: $fg-faint; }
+
+// ─── center: notifications ───
+.n-head { margin-top: 2px; }
+.n-title { font-size: 15px; font-weight: 700; }
+.n-badge {
+  font-size: 11px; font-weight: 700; color: $on-accent;
+  background-color: $accent; border-radius: 9px; padding: 0 7px; margin-right: 8px;
+}
+.n-clear {
+  border-radius: 10px; padding: 4px 10px;
+  background-color: $card;
+  .icon { font-size: 16px; color: $fg-dim; }
+  label { font-size: 12px; color: $fg-dim; }
+  &:hover { background-color: $card-hi; .icon, label { color: $accent; } }
+}
+.n-empty {
+  padding: 60px 0;
+  label { color: $fg-faint; }
+}
+.ncard {
+  background-color: $card;
+  border-radius: 16px;
+  padding: 12px;
+  border-left: 3px solid $accent-dim;
+  &:hover { background-color: $card-hi; }
+  &.urgent { border-left-color: $warn; background-color: rgba(255, 107, 87, 0.08); }
+}
+.n-app { font-size: 11px; font-weight: 600; color: $accent; }
+.n-ago { font-size: 10px; color: $fg-faint; }
+.n-summary { font-size: 13px; font-weight: 600; color: $fg; }
+.n-body { font-size: 12px; color: $fg-dim; }
+.n-close {
+  border-radius: 8px; padding: 2px;
+  .icon { font-size: 16px; color: $fg-faint; }
+  &:hover { background-color: $card-hi; .icon { color: $warn; } }
+}
+
+// ─── music popup ───
+.popup.music {
+  background-size: cover;
+  background-position: center;
+  padding: 20px 22px 16px;
+}
+.cover {
+  border-radius: 18px;
+  background-color: $card;
+  background-size: cover;
+  background-position: center;
+  min-width: 132px; min-height: 132px;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.45);
+}
+.cover-ph { font-size: 52px; color: $fg-faint; }
+.m-chip {
+  padding: 2px 10px 2px 7px;
+  border-radius: 10px;
+  background-color: $accent-soft;
+  label { font-size: 11px; font-weight: 600; color: $accent; }
+  .icon { font-size: 14px; color: $accent; }
+  &:hover { background-color: $accent-dim; }
+}
+.m-title  { font-size: 19px; font-weight: 700; color: $fg; }
+.m-artist { font-size: 14px; color: $accent-light; }
+.m-btn {
+  border-radius: 16px; padding: 5px;
+  .icon { font-size: 28px; color: $fg; }
+  &:hover { background-color: rgba(255, 220, 190, 0.08); .icon { color: $accent; } }
+  &.small .icon { font-size: 20px; color: $fg-faint; }
+  &.small.on .icon { color: $accent; }
+  &.play {
+    background-color: $accent; min-width: 48px; min-height: 48px; border-radius: 24px;
+    box-shadow: 0 4px 14px rgba($accent-deep, 0.45);
+    .icon { font-size: 30px; color: $on-accent; }
+    &:hover { background-color: $accent-light; .icon { color: $on-accent; } }
+  }
+}
+.m-time { font-size: 11px; color: $fg-dim; font-feature-settings: "tnum"; }
+.m-vol {
+  padding: 8px 12px;
+  border-radius: 14px;
+  background-color: rgba(0, 0, 0, 0.18);
+  .icon { font-size: 18px; color: $fg-dim; }
+  scale.slider trough { min-height: 5px; }
+  scale.slider slider { min-width: 12px; min-height: 12px; margin: -4px 0; }
+}
+
+// ─── calendar popup ───
+.cal-head { font-size: 14px; font-weight: 700; color: $accent; padding: 0 4px; }
+calendar.calendar {
+  padding: 6px;
+  color: $fg;
+  &.header { color: $accent; font-weight: 700; }
+  &.button { color: $fg-dim; }
+  &.highlight { color: $accent; font-weight: 700; }
+  &:indeterminate { color: $fg-faint; }
+  &:selected {
+    background-color: $accent;
+    color: $on-accent;
+    border-radius: 8px;
+    font-weight: 700;
+  }
+}
+
+// ─── workspaces with app icons ───
+.ws-btn {
+  padding: 0 4px;
+  &.occupied { background-color: rgba(255, 220, 190, 0.05); }
+  &.active {
+    padding: 0 8px;
+    .ws-icon { opacity: 1; }
+  }
+}
+.ws-icon { opacity: 0.85; }
+.ws-btn:hover .ws-icon { opacity: 1; }
+.ws-more { font-size: 10px; font-weight: 700; color: $fg-dim; }
+.ws-btn.active .ws-more { color: $on-accent; }
+
+// ─── net speed ───
+.netspeed { margin-left: 2px; }
+.ns { font-size: 9px; font-weight: 600; color: $fg-dim; min-width: 44px; }
+.ns.busy { color: $accent; }
+
+// ─── privacy indicator ───
+.privacy {
+  background-color: rgba($accent, 0.22);
+  border-color: rgba($accent, 0.55);
+  .pv-dot { color: $accent; font-size: 10px; }
+  .icon { color: $accent; font-size: 17px; }
+}
+
+// ═════════════ docker / weather / clipboard ═════════════
+.pop-title { font-size: 15px; font-weight: 700; }
+.icon.hdr-icon { color: $accent; font-size: 22px; }
+.docker, .clipbtn { .icon { color: $fg-dim; } &:hover { background-color: $glass-hover; } }
+.docker.on .icon, .docker.on .dk-count { color: $accent; }
+.dk-count { font-weight: 700; font-size: 12px; }
+.dk-row {
+  background-color: $card; border-radius: 14px; padding: 10px 12px;
+  .dk-dot { color: $fg-faint; font-size: 10px; margin-top: 3px; }
+  &.running .dk-dot { color: #8BD17C; }
+  &.exited .dk-dot, &.dead .dk-dot { color: $warn; }
+  &:hover { background-color: $card-hi; }
+}
+.dk-name { font-weight: 700; font-size: 13px; }
+.dk-stat { font-size: 11px; color: $accent; }
+.dk-img { font-size: 11px; color: $fg-dim; }
+.dk-status { font-size: 10px; color: $fg-faint; }
+.dk-btn {
+  border-radius: 10px; padding: 4px;
+  .icon { font-size: 19px; color: $fg-dim; }
+  &:hover { background-color: $card-hi; .icon { color: $accent; } }
+  &.stop:hover .icon { color: $warn; }
+  &.start .icon { color: #8BD17C; }
+}
+
+.weather-pop .icon { color: $accent; }
+.icon.w-big { font-size: 64px; }
+.w-temp { font-size: 38px; font-weight: 700; }
+.w-desc { font-size: 13px; color: $fg; }
+.w-city { font-size: 11px; color: $fg-faint; }
+.w-facts { label { font-size: 12px; color: $fg-dim; } .icon { font-size: 15px; } }
+.w-hours { padding: 12px 6px; }
+.wh-time { font-size: 10px; color: $fg-dim; }
+.icon.wh-icon { font-size: 22px; }
+.wh-temp { font-size: 13px; font-weight: 700; }
+.wh-rain { font-size: 9px; color: rgba(140, 190, 255, 0.75); }
+.w-day { padding: 8px 14px; }
+.wd-day { font-weight: 700; min-width: 70px; }
+.icon.wd-icon { font-size: 20px; }
+.wd-desc { font-size: 12px; color: $fg-dim; }
+.wd-max { font-weight: 700; min-width: 30px; }
+.wd-min { color: $fg-faint; min-width: 30px; }
+
+.clip-row {
+  background-color: $card; border-radius: 12px; padding: 6px 6px 6px 10px;
+  &:hover { background-color: $card-hi; }
+}
+.clip-main:hover .clip-text { color: $accent; }
+.clip-text { font-size: 12px; color: $fg; }
+.clip-thumb { border-radius: 8px; background-size: cover; background-position: center; min-width: 64px; min-height: 40px; }
+
+// ─── audio visualizer ───
+.viz {
+  font-family: "JetBrainsMono Nerd Font Mono", monospace;
+  font-size: 13px;
+  color: $accent;
+  letter-spacing: -1px;
+  &.big { font-size: 16px; }
+}
+
+// ═════════════ dashboard ═════════════
+.dash { padding: 4px; }
+.tile {
+  background-color: $popup-bg;
+  border: 1px solid $edge;
+  border-radius: 24px;
+  padding: 18px;
+  box-shadow: inset 0 1px 0 rgba(255, 220, 190, 0.07);
+}
+.tile-title { font-size: 13px; font-weight: 700; color: $fg-dim; margin-bottom: 4px; }
+.avatar {
+  border-radius: 60px;
+  min-width: 120px; min-height: 120px;
+  background-color: $accent;
+  background-size: cover; background-position: center;
+  border: 3px solid $accent-dim;
+}
+.avatar-letter { font-size: 56px; font-weight: 800; color: $on-accent; }
+.p-name { font-size: 22px; font-weight: 700; color: $accent; }
+.p-host { font-size: 13px; color: $fg-dim; margin-top: -6px; }
+.p-facts label { font-family: "JetBrainsMono Nerd Font"; font-size: 11px; color: $fg-dim; }
+.p-facts { margin-top: 6px; }
+
+.dweather .icon { color: $accent; }
+.icon.dw-icon { font-size: 96px; }
+.dw-temp { font-size: 46px; font-weight: 700; }
+.dw-feels { font-size: 12px; color: $fg-dim; }
+.dw-desc { font-size: 17px; font-weight: 700; color: $accent; }
+.dw-phrase { font-size: 13px; color: $fg; }
+.dw-days { margin-top: 8px; }
+.dwd-day { font-size: 11px; color: $fg-dim; }
+.icon.dwd-icon { font-size: 24px; }
+.dwd-t { font-size: 12px; font-weight: 600; }
+
+.dpw {
+  background-color: $popup-bg; border: 1px solid $edge; border-radius: 20px;
+  .icon { font-size: 26px; color: $fg-dim; }
+  &:hover { background-color: $glass-hover; .icon { color: $accent; } }
+  &.poweroff:hover .icon { color: $warn; }
+  &.confirm { background-color: $warn; .icon { color: $on-accent; } }
+  &.awake.active { background-color: $accent; border-color: $accent; .icon { color: $on-accent; } }
+}
+
+.fold {
+  border-radius: 12px; padding: 8px 10px;
+  .icon { font-size: 20px; color: $accent; }
+  label { font-size: 14px; }
+  &:hover { background-color: $card-hi; label { color: $accent; } }
+}
+
+.bring-c { color: $accent; background-color: $accent-soft; &.warn { color: $warn; } }
+.icon.bring-icon { font-size: 18px; color: $fg-dim; }
+.bring-val { font-size: 14px; font-weight: 700; }
+.bring-label { font-size: 12px; font-weight: 700; color: $accent; }
+.bring-sub { font-size: 11px; color: $fg-dim; }
+
+.dmusic .cover { min-width: 96px; min-height: 96px; }
+
+.quote { padding: 16px 22px; }
+.q-text { font-size: 14px; color: $fg; font-style: italic; }
+.q-author { font-size: 12px; color: $accent; }
+.tile.mini {
+  padding: 12px;
+  .icon { font-size: 26px; color: $fg-faint; }
+  label { font-size: 12px; color: $fg-dim; }
+  &:hover { background-color: $glass-hover; }
+  &.on .icon, &.on label { color: $accent; }
+}
+
+.tile-title-btn { background: transparent; border: none; padding: 0; box-shadow: none; }
+.tile-title-btn:hover .tile-title { color: $accent; }
+
+// ─── sound popup ───
+.sound-pop {
+  .snd-sec { font-size: 11px; font-weight: 700; color: $fg-dim; margin-top: 2px; }
+  .n-empty { padding: 6px 0; }
+  .snd-dev {
+    border-radius: 12px; padding: 7px 12px;
+    background-color: transparent;
+    .icon { font-size: 18px; color: $fg-dim; }
+    .snd-dev-name { color: $fg; }
+    .snd-check { font-size: 16px; color: $fg-faint; }
+    &:hover { background-color: $card; }
+    &.active {
+      background-color: rgba(245, 160, 90, 0.14);
+      .icon, .snd-dev-name, .snd-check { color: $accent; }
+    }
+  }
+  .snd-app {
+    background-color: $card; border-radius: 14px; padding: 10px 14px 6px 14px;
+    .snd-app-name { font-weight: 600; color: $fg; }
+    .snd-app-media { font-size: 11px; color: $fg-dim; }
+    &.muted .snd-app-icon { opacity: 0.45; }
+  }
+}
+

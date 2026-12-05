@@ -1,0 +1,66 @@
+# GRUB theme «Amber» — тёплое янтарное стекло. Собирается build.py.
+title-text: ""
+desktop-image: "background.png"
+desktop-image-scale-method: "stretch"
+desktop-color: "#120c09"
+terminal-font: "AmberMono18 Regular 18"
+terminal-box: "menu_*.png"
+terminal-left: "50%-640"
+terminal-top: "50%-300"
+terminal-width: "1280"
+terminal-height: "600"
+terminal-border: "0"
+
++ label {
+  left = 0
+  top = 50%-245
+  width = 100%
+  height = 60
+  align = "center"
+  text = "Amber"
+  font = "AmberBold44 Bold 44"
+  color = "#F5A05A"
+}
+
++ boot_menu {
+  left = 50%-410
+  top = 50%-180
+  width = 820
+  height = 360
+  menu_pixmap_style = "menu_*.png"
+  item_font = "AmberRegular24 Regular 24"
+  selected_item_font = "AmberBold24 Bold 24"
+  item_color = "#D7C5B4"
+  selected_item_color = "#2B1A0E"
+  selected_item_pixmap_style = "select_*.png"
+  item_height = 58
+  item_spacing = 10
+  item_padding = 18
+  icon_width = 34
+  icon_height = 34
+  item_icon_space = 18
+  scrollbar = false
+}
+
++ label {
+  id = "__timeout__"
+  left = 0
+  top = 50%+205
+  width = 100%
+  height = 30
+  align = "center"
+  text = "Загрузка через %d с"
+  font = "AmberRegular18 Regular 18"
+  color = "#BFA894"
+}
+
++ label {
+  left = 0
+  top = 100%-84
+  width = 100%
+  height = 30
+  align = "center"
+  text = "Стрелки  выбор     ·     Enter  загрузить     ·     E  правка     ·     C  консоль"
+  font = "AmberRegular18 Regular 18"
+  color = "#968270"
+}

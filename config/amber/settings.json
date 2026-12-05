@@ -1,0 +1,10 @@
+{
+  "lang": "ru",
+  "accent": "amber",
+  "launcher_workspaces": true,
+  "launcher_calc": true,
+  "launcher_engine": "duckduckgo",
+  "launcher_close_unfocused": true,
+  "keys_show_undocumented": false,
+  "weather_city": ""
+}

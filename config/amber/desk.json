@@ -1,0 +1,14 @@
+{
+  "player": {
+    "enabled": true,
+    "x": 56,
+    "y": 97
+  },
+  "notes": {
+    "enabled": true,
+    "x": 57,
+    "y": 313
+  },
+  "monitor": "",
+  "hide_idle_player": false
+}

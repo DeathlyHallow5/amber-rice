@@ -1,0 +1,15 @@
+[Desktop Entry]
+Type=Application
+Name=Amber Files
+Name[ru]=Amber Files — проводник
+Name[pl]=Amber Files — menedżer plików
+Comment=File manager
+Comment[ru]=Файловый менеджер
+Comment[pl]=Menedżer plików
+Exec=@BIN@/amber-files %U
+Icon=system-file-manager
+Terminal=false
+Categories=System;FileTools;FileManager;Utility;
+MimeType=inode/directory;
+Keywords=files;folder;explorer;файлы;папки;проводник;pliki;
+StartupWMClass=dev.amber.Files

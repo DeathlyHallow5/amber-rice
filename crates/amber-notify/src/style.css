@@ -1,0 +1,54 @@
+/* Amber Notify — тёплое стекло */
+@define-color amber #F5A05A;
+@define-color fg #F4E7DA;
+@define-color fg_dim #BFA894;
+@define-color glass rgba(26, 17, 12, 0.86);
+@define-color edge rgba(245, 160, 90, 0.22);
+
+window.amber-notify, window.amber-osd { background: transparent; font-family: "Rubik", sans-serif; color: @fg; }
+.stack { padding: 6px; }
+.icon { font-family: "Material Symbols Rounded"; font-size: 18px; }
+
+.notif {
+  background: @glass;
+  border: 1px solid @edge;
+  border-radius: 20px;
+  padding: 12px 14px 14px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+}
+.notif:hover { border-color: alpha(@amber, 0.5); }
+.notif.critical { border-color: alpha(#FF8A7A, 0.75); }
+.n-app { color: @fg_dim; font-size: 12px; }
+.n-sum { font-size: 15px; font-weight: 600; color: @fg; }
+.n-body { font-size: 13.5px; color: alpha(@fg, 0.82); }
+.n-img-frame { border-radius: 14px; }
+button.n-close { background: none; border: none; box-shadow: none; min-width: 22px; min-height: 22px; padding: 0; border-radius: 999px; color: @fg_dim; }
+button.n-close:hover { background: alpha(@amber, 0.18); color: @amber; }
+.n-x { font-size: 16px; }
+.n-actions { margin-top: 4px; }
+button.n-act {
+  background: alpha(@amber, 0.14);
+  border: 1px solid alpha(@amber, 0.25);
+  border-radius: 12px;
+  color: @fg;
+  box-shadow: none;
+  padding: 5px 10px;
+  min-height: 0;
+}
+button.n-act:hover { background: @amber; color: #2B1A0E; }
+
+.osd {
+  background: @glass;
+  border: 1px solid @edge;
+  border-radius: 999px;
+  padding: 12px 22px 12px 18px;
+  margin: 8px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+}
+.osd-icon { font-size: 24px; color: @amber; }
+.muted .osd-icon { color: @fg_dim; }
+.osd-pct { font-size: 15px; font-weight: 600; font-feature-settings: "tnum"; }
+.osd-text { font-size: 15px; }
+progressbar.osd-bar > trough { min-height: 8px; border-radius: 99px; background: rgba(255, 230, 210, 0.12); border: none; }
+progressbar.osd-bar > trough > progress { min-height: 8px; border-radius: 99px; background: @amber; border: none; }
+.muted progressbar.osd-bar > trough > progress { background: @fg_dim; }

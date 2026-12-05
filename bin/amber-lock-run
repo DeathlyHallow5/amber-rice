@@ -1,0 +1,14 @@
+#!/bin/sh
+# Запуск блокировки Amber Lock с подстраховкой: если она упала — перезапуск
+# (Hyprland разрешает перехват блокировки: misc.allow_session_lock_restore), после 3 сбоев — hyprlock.
+pidof -q amber-lock hyprlock && exit 0
+i=0
+while [ $i -lt 3 ]; do
+    "$HOME/.local/bin/amber-lock" && exit 0
+    code=$?
+    [ $code -eq 1 ] && exit 1      # блокировка уже держится другим — ничего не делать
+    [ $code -eq 2 ] && break       # протокол не поддерживается
+    i=$((i + 1))
+    echo "$(date '+%F %T') amber-lock упал (код $code), попытка $i" >> "${XDG_CACHE_HOME:-$HOME/.cache}/amber-lock.log"
+done
+exec hyprlock

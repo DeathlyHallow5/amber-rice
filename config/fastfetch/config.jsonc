@@ -1,0 +1,104 @@
+// Сгенерировано Amber Panel (Терминал). Ручные правки перезапишутся при сохранении в панели.
+{
+  "$schema": "https://github.com/fastfetch-cli/fastfetch/raw/dev/doc/json_schema.json",
+  "display": {
+    "bar": {
+      "char": {
+        "elapsed": "━",
+        "total": "─"
+      },
+      "width": 12
+    },
+    "color": {
+      "keys": "38;2;245;160;90",
+      "output": "38;2;239;226;211",
+      "title": "38;2;248;192;143"
+    },
+    "key": {
+      "width": 14
+    },
+    "percent": {
+      "color": {
+        "green": "38;2;195;220;146",
+        "red": "38;2;255;145;120",
+        "yellow": "38;2;255;207;134"
+      },
+      "type": 3
+    },
+    "separator": "  "
+  },
+  "logo": {
+    "color": {
+      "1": "38;2;245;160;90",
+      "2": "38;2;248;192;143"
+    },
+    "padding": {
+      "left": 2,
+      "right": 3,
+      "top": 1
+    },
+    "source": "arch_small",
+    "type": "builtin"
+  },
+  "modules": [
+    {
+      "format": "{user-name-colored}@{host-name-colored}",
+      "type": "title"
+    },
+    {
+      "format": "\u001b[38;2;138;116;98m──────────────────────────────",
+      "type": "custom"
+    },
+    {
+      "key": "󰣇  система",
+      "type": "os"
+    },
+    {
+      "key": "  ядро",
+      "type": "kernel"
+    },
+    {
+      "key": "󰅐  аптайм",
+      "type": "uptime"
+    },
+    {
+      "key": "󰏖  пакеты",
+      "type": "packages"
+    },
+    {
+      "key": "  оконный",
+      "type": "wm"
+    },
+    {
+      "key": "  терминал",
+      "type": "terminal"
+    },
+    {
+      "key": "  оболочка",
+      "type": "shell"
+    },
+    {
+      "key": "  процессор",
+      "type": "cpu"
+    },
+    {
+      "key": "󰢮  видеокарта",
+      "type": "gpu"
+    },
+    {
+      "key": "󰍛  память",
+      "type": "memory"
+    },
+    {
+      "folders": "/",
+      "key": "󰋊  диск",
+      "type": "disk"
+    },
+    "break",
+    {
+      "paddingLeft": 2,
+      "symbol": "circle",
+      "type": "colors"
+    }
+  ]
+}

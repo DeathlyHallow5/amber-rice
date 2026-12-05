@@ -1,0 +1,104 @@
+diff --git a/crates/eww/src/main.rs b/crates/eww/src/main.rs
+index 853a8fb..6f36d40 100644
+--- a/crates/eww/src/main.rs
++++ b/crates/eww/src/main.rs
+@@ -152,6 +152,10 @@ fn run<B: DisplayBackend>(opts: opts::Opt, eww_binary_name: String) -> Result<()
+                 }
+                 Ok(None) => true,
+ 
++                // amber: a live daemon that merely answered slowly must NOT be replaced —
++                // otherwise we get a second daemon with duplicate windows nobody can close
++                Err(err) if action.can_start_daemon() && !opts.no_daemonize
++                    && net::UnixStream::connect(paths.get_ipc_socket_file()).is_ok() => Err(err)?,
+                 Err(err) if action.can_start_daemon() && !opts.no_daemonize => {
+                     // connecting to the daemon failed. Thus, start the daemon here!
+                     log::warn!("Failed to connect to daemon: {}", err);
+diff --git a/crates/notifier_host/src/item.rs b/crates/notifier_host/src/item.rs
+index 889937d..2715df0 100644
+--- a/crates/notifier_host/src/item.rs
++++ b/crates/notifier_host/src/item.rs
+@@ -44,7 +44,12 @@ impl std::str::FromStr for Status {
+ pub struct Item {
+     /// The StatusNotifierItem that is wrapped by this instance.
+     pub sni: proxy::StatusNotifierItemProxy<'static>,
+-    gtk_menu: Option<dbusmenu_gtk3::Menu>,
++    /// Menu object path + widget it attaches to. The GTK menu itself is only built on click and
++    /// destroyed after it closes: a long-lived DbusmenuGtkMenu crashes the whole bar
++    /// (libdbusmenu-gtk3 use-after-free) when apps like Telegram rebuild their menu.
++    menu_path: Option<zbus::zvariant::OwnedObjectPath>,
++    attach: Option<gtk::EventBox>,
++    live_menu: std::rc::Rc<std::cell::RefCell<Option<dbusmenu_gtk3::Menu>>>,
+ }
+ 
+ impl Item {
+@@ -76,7 +81,7 @@ impl Item {
+ 
+         let sni = proxy::StatusNotifierItemProxy::builder(con).destination(addr)?.path(path)?.build().await?;
+ 
+-        Ok(Self { sni, gtk_menu: None })
++        Ok(Self { sni, menu_path: None, attach: None, live_menu: Default::default() })
+     }
+ 
+     /// Get the current status of the item.
+@@ -89,19 +94,53 @@ impl Item {
+     }
+ 
+     pub async fn set_menu(&mut self, widget: &gtk::EventBox) -> zbus::Result<()> {
+-        let menu = dbusmenu_gtk3::Menu::new(self.sni.destination(), &self.sni.menu().await?);
+-        menu.set_attach_widget(Some(widget));
+-        self.gtk_menu = Some(menu);
++        self.menu_path = Some(self.sni.menu().await?);
++        self.attach = Some(widget.clone());
+         Ok(())
+     }
+ 
++    fn drop_live_menu(slot: &std::cell::RefCell<Option<dbusmenu_gtk3::Menu>>) {
++        if let Some(m) = slot.borrow_mut().take() {
++            m.detach();
++            unsafe { m.destroy() };
++        }
++    }
++
+     pub async fn popup_menu(&self, event: &gtk::gdk::EventButton, x: i32, y: i32) -> zbus::Result<()> {
+-        if let Some(menu) = &self.gtk_menu {
+-            menu.popup_at_pointer(event.downcast_ref::<gtk::gdk::Event>());
+-            Ok(())
+-        } else {
+-            self.sni.context_menu(x, y).await
++        let Some(path) = &self.menu_path else { return self.sni.context_menu(x, y).await };
++        Self::drop_live_menu(&self.live_menu);
++        let menu = dbusmenu_gtk3::Menu::new(self.sni.destination(), path);
++        if let Some(w) = &self.attach {
++            menu.set_attach_widget(Some(w));
++        }
++        // let libdbusmenu fetch the layout (it talks over GDBus, so pump the GLib loop)
++        let ctx = gtk::glib::MainContext::default();
++        let deadline = std::time::Instant::now() + std::time::Duration::from_millis(600);
++        while menu.children().is_empty() && std::time::Instant::now() < deadline {
++            if !ctx.iteration(false) {
++                std::thread::sleep(std::time::Duration::from_millis(5));
++            }
++        }
++        if menu.children().is_empty() {
++            unsafe { menu.destroy() };
++            return self.sni.context_menu(x, y).await;
+         }
++        let slot = std::rc::Rc::downgrade(&self.live_menu);
++        menu.connect_hide(move |_| {
++            let slot = slot.clone();
++            // give the clicked item time to send its event before tearing the client down
++            gtk::glib::timeout_add_local_once(std::time::Duration::from_millis(800), move || {
++                if let Some(slot) = slot.upgrade() {
++                    let visible = slot.borrow().as_ref().is_some_and(|m| m.is_visible());
++                    if !visible {
++                        Self::drop_live_menu(&slot);
++                    }
++                }
++            });
++        });
++        menu.popup_at_pointer(event.downcast_ref::<gtk::gdk::Event>());
++        *self.live_menu.borrow_mut() = Some(menu);
++        Ok(())
+     }
+ 
+     /// Get the current icon.

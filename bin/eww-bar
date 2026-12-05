@@ -1,0 +1,67 @@
+#!/usr/bin/env bash
+# eww-bar          — show / hide the eww bar
+# eww-bar on|off   — force state
+# eww-bar start    — autostart (Hyprland): start eww and open bar if it was active last time
+# eww-bar watch    — watchdog (started by `on`): if the eww daemon dies (e.g. a tray app
+#                    crashes libdbusmenu), restart it and reopen the bar
+EWW="$HOME/.local/bin/eww"
+FLAG="$HOME/.config/eww/.bar-active"
+LOCK="${XDG_RUNTIME_DIR:-/tmp}/eww-bar-watch.pid"
+LOG="$HOME/.cache/eww/watchdog.log"
+SCRIPTS="$HOME/.config/eww/scripts/"
+
+ensure_daemon() {
+  "$EWW" ping >/dev/null 2>&1 && return
+  rm -f "${XDG_RUNTIME_DIR:-/tmp}/amber-center-open"   # новый демон — панели закрыты
+  setsid -f "$EWW" daemon >/dev/null 2>&1
+  for _ in $(seq 50); do "$EWW" ping >/dev/null 2>&1 && return; sleep 0.2; done
+}
+is_open() { "$EWW" active-windows 2>/dev/null | grep -q '^bar:'; }
+
+# scripts left behind by a crashed daemon (their parent became init)
+kill_orphans() {
+  local pid
+  for pid in $(pgrep -f -- "$SCRIPTS"); do
+    [[ $(ps -o ppid= -p "$pid" 2>/dev/null | tr -d ' ') == 1 ]] && pkill -P "$pid" 2>/dev/null && kill "$pid" 2>/dev/null
+  done
+}
+
+start_watch() {
+  [[ -f $LOCK ]] && kill -0 "$(cat "$LOCK")" 2>/dev/null && return
+  setsid -f "$0" watch >/dev/null 2>&1 </dev/null
+}
+
+watch() {
+  echo $$ >"$LOCK"
+  local fails=0
+  while [[ -f $FLAG ]]; do
+    sleep 3
+    "$EWW" ping >/dev/null 2>&1 && continue
+    sleep 1; "$EWW" ping >/dev/null 2>&1 && continue
+    [[ -f $FLAG ]] || break
+    fails=$((fails + 1))
+    echo "$(date '+%F %T') eww daemon died — restarting (#$fails)" >>"$LOG"
+    kill_orphans
+    (( fails > 5 )) && sleep 30           # crash loop: back off
+    ensure_daemon
+    "$EWW" open bar >/dev/null 2>&1
+  done
+  rm -f "$LOCK"
+}
+
+on() {
+  touch "$FLAG"; rm -f "$FLAG.off"
+  ensure_daemon
+  "$EWW" open bar >/dev/null
+  start_watch
+}
+off() {
+  rm -f "$FLAG"; touch "$FLAG.off"               # watchdog exits on its own
+  "$EWW" close bar center music calendar >/dev/null 2>&1; rm -f "${XDG_RUNTIME_DIR:-/tmp}/amber-center-open"
+}
+case "$1" in
+  on) on ;; off) off ;;
+  start) [[ -f $FLAG || ! -f $FLAG.off ]] && on ;;   # по умолчанию бар включён
+  watch) watch ;;
+  *) if is_open; then off; else on; fi ;;
+esac

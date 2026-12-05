@@ -1,0 +1,203 @@
+/* Amber Files — янтарное стекло. Размытие даёт Hyprland (окно полупрозрачное). */
+window.amber-files, window.amber-files.background {
+  background: rgba(22, 15, 11, 0.80);
+  color: #F4E7DA;
+  font-family: "Google Sans Flex", "Adwaita Sans", "Noto Sans", sans-serif;
+  font-size: 14px;
+}
+.icon { font-family: "Material Symbols Rounded"; font-size: 20px; }
+.dim { color: #BFA894; }
+.tnum { font-feature-settings: "tnum"; }
+
+/* ---------- боковая панель ---------- */
+.sidebar {
+  background: rgba(255, 235, 215, 0.035);
+  border-right: 1px solid rgba(245, 190, 140, 0.10);
+  padding: 18px 10px 12px 10px;
+  min-width: 232px;
+}
+.brand { font-size: 18px; font-weight: 700; color: @ACCENT@; margin: 0 10px 14px 10px; }
+.side-title { font-size: 11px; letter-spacing: 1.3px; font-weight: 700; color: rgba(191, 168, 148, 0.75); margin: 14px 12px 6px 12px; }
+.side-row {
+  background: transparent; border: none; box-shadow: none;
+  border-radius: 12px; padding: 7px 12px; color: #F4E7DA; min-height: 0;
+}
+.side-row:hover { background: rgba(245, 160, 90, 0.10); }
+.side-row .icon { color: @SOFT@; font-size: 19px; }
+.side-sub { font-size: 11px; color: #BFA894; }
+levelbar.disk-bar trough { min-height: 4px; border-radius: 3px; background: rgba(255, 235, 215, 0.10); border: none; padding: 0; }
+levelbar.disk-bar block.filled { background: @ACCENT@; border-radius: 3px; border: none; min-height: 4px; }
+levelbar.disk-bar.full block.filled { background: #FF9178; }
+levelbar.disk-bar block.empty { background: transparent; border: none; }
+
+/* ---------- вкладки ---------- */
+notebook, notebook > stack { background: transparent; }
+notebook > header { background: transparent; border: none; box-shadow: none; padding: 8px 12px 0 12px; }
+notebook > header > tabs > tab {
+  background: transparent; border: none; border-radius: 12px; padding: 4px 6px 4px 12px; margin-right: 4px;
+  color: #BFA894; min-height: 28px; box-shadow: none; outline: none;
+}
+notebook > header > tabs > tab:checked { background: rgba(245, 160, 90, 0.16); color: #F4E7DA; }
+notebook > header > tabs > tab:hover:not(:checked) { background: rgba(255, 235, 215, 0.05); }
+.tab-close { min-width: 22px; min-height: 22px; padding: 0; border-radius: 999px; background: transparent; border: none; box-shadow: none; color: #BFA894; }
+.tab-close .icon { font-size: 15px; }
+.tab-close:hover { background: rgba(255, 145, 120, 0.2); color: #F4E7DA; }
+
+/* ---------- панель инструментов ---------- */
+.toolbar { padding: 12px 14px 8px 14px; }
+.tool, menubutton.tool > button {
+  background: transparent; border: none; box-shadow: none; border-radius: 12px;
+  min-width: 34px; min-height: 34px; padding: 0; color: #F4E7DA;
+}
+.tool:hover, menubutton.tool > button:hover, .tool:checked { background: rgba(245, 160, 90, 0.14); }
+.tool:checked .icon { color: @ACCENT@; }
+menubutton.tool.active > button { background: rgba(245, 160, 90, 0.20); }
+menubutton.tool.active .icon { color: @ACCENT@; }
+.pathbar {
+  background: rgba(255, 235, 215, 0.06);
+  border: 1px solid rgba(245, 190, 140, 0.12);
+  border-radius: 14px; padding: 0 6px; min-height: 36px;
+}
+.crumbs { padding: 3px 0; }
+.crumb { background: transparent; border: none; box-shadow: none; border-radius: 10px; padding: 3px 9px; color: #BFA894; min-height: 0; }
+.crumb:hover { background: rgba(245, 160, 90, 0.12); color: #F4E7DA; }
+.crumb.current { color: #F4E7DA; font-weight: 650; }
+.crumb .icon { font-size: 17px; color: @ACCENT@; }
+.crumb-sep { color: rgba(191, 168, 148, 0.5); font-size: 16px; }
+.path-entry, .search {
+  background: transparent; border: none; box-shadow: none; color: #F4E7DA; min-height: 34px;
+}
+.search {
+  background: rgba(255, 235, 215, 0.06);
+  border: 1px solid rgba(245, 190, 140, 0.12);
+  border-radius: 14px; padding: 0 10px;
+}
+.search:focus-within, .pathbar:focus-within { border-color: @ACCENT@; }
+
+.trash-bar { margin: 0 14px 6px 14px; padding: 8px 12px; border-radius: 14px; background: rgba(255, 145, 120, 0.08); color: #BFA894; }
+
+/* ---------- сетка ---------- */
+gridview.files-grid, columnview.files-list, columnview.files-list > listview { background: transparent; }
+gridview.files-grid { padding: 8px 12px; }
+gridview.files-grid > child {
+  border-radius: 16px; padding: 10px 6px 8px 6px; margin: 3px; background: transparent;
+}
+gridview.files-grid > child:hover { background: rgba(255, 235, 215, 0.06); }
+gridview.files-grid > child:selected { background: rgba(245, 160, 90, 0.22); }
+gridview.files-grid > child:focus-visible { outline: 1px solid rgba(245, 160, 90, 0.6); }
+.cell .name { font-size: 13px; }
+.cell.faded { opacity: 0.55; }
+.thumb { border-radius: 10px; }
+rubberband { background: rgba(245, 160, 90, 0.16); border: 1px solid @ACCENT@; border-radius: 6px; }
+
+/* ---------- список ---------- */
+columnview.files-list > header { background: transparent; border-bottom: 1px solid rgba(245, 190, 140, 0.1); }
+columnview.files-list > header > button { background: transparent; border: none; box-shadow: none; color: #BFA894; font-size: 12px; padding: 6px 10px; }
+columnview.files-list > listview > row { border-radius: 10px; margin: 0 8px; background: transparent; }
+columnview.files-list > listview > row:hover { background: rgba(255, 235, 215, 0.05); }
+columnview.files-list > listview > row:selected { background: rgba(245, 160, 90, 0.20); }
+.lrow { padding: 3px 4px; }
+
+.placeholder { font-size: 17px; color: rgba(191, 168, 148, 0.7); }
+
+/* ---------- превью ---------- */
+.preview {
+  border-left: 1px solid rgba(245, 190, 140, 0.10);
+  background: rgba(255, 235, 215, 0.03);
+  padding: 22px 18px;
+}
+.pv-img { margin-bottom: 6px; }
+.pv-title { font-size: 16px; font-weight: 650; }
+.pv-grid { margin-top: 8px; font-size: 13px; }
+.pv-text {
+  font-family: "JetBrainsMono Nerd Font", "JetBrains Mono", monospace; font-size: 11.5px;
+  background: rgba(0, 0, 0, 0.25); border-radius: 12px; padding: 10px 12px; color: #DCCBB9;
+}
+
+/* ---------- статус ---------- */
+.statusbar { padding: 7px 18px 9px 18px; font-size: 12px; color: #BFA894; border-top: 1px solid rgba(245, 190, 140, 0.08); }
+
+/* ---------- меню, диалоги, тосты ---------- */
+popover.menu > contents, popover > contents {
+  background: rgba(30, 20, 14, 0.96); border: 1px solid rgba(245, 190, 140, 0.16);
+  border-radius: 16px; padding: 6px; color: #F4E7DA;
+}
+popover.menu modelbutton { border-radius: 10px; padding: 6px 12px; min-height: 0; }
+popover.menu modelbutton:hover { background: rgba(245, 160, 90, 0.16); }
+popover.menu modelbutton accelerator { color: rgba(191, 168, 148, 0.7); }
+popover.menu separator { background: rgba(245, 190, 140, 0.10); margin: 4px 6px; }
+
+window.dialog, window.dialog.background { background: rgba(30, 20, 14, 0.97); color: #F4E7DA; border-radius: 20px; }
+.dialog-body { padding: 22px 24px; }
+.dialog-body entry { background: rgba(255, 235, 215, 0.07); border: 1px solid rgba(245, 190, 140, 0.16); border-radius: 12px; color: #F4E7DA; min-height: 36px; box-shadow: none; }
+.dialog-body entry:focus-within { border-color: @ACCENT@; }
+.dialog-body button { border-radius: 12px; padding: 6px 16px; background: rgba(255, 235, 215, 0.07); border: none; box-shadow: none; color: #F4E7DA; }
+button.accent { background: @ACCENT@; color: #1E140E; font-weight: 650; }
+button.danger { background: rgba(255, 145, 120, 0.85); color: #1E140E; font-weight: 650; border: none; box-shadow: none; border-radius: 12px; padding: 4px 14px; }
+
+.toast {
+  background: rgba(30, 20, 14, 0.95); border: 1px solid rgba(245, 160, 90, 0.35);
+  border-radius: 14px; padding: 9px 16px; color: #F4E7DA;
+}
+scrollbar slider { background: rgba(245, 190, 140, 0.25); border-radius: 999px; min-width: 6px; min-height: 6px; }
+scrollbar { background: transparent; }
+
+/* ─── перетаскивание ─── */
+.drop-hover,
+.cell.drop-hover,
+.lrow.drop-hover {
+  background: alpha(@ACCENT@, 0.22);
+  box-shadow: inset 0 0 0 2px @ACCENT@;
+  border-radius: 14px;
+}
+.side-row.drop-hover, .crumb.drop-hover { color: #F4E7DA; }
+.tab.drop-hover { border-radius: 10px; }
+
+/* ─── операции копирования ─── */
+.jobs {
+  padding: 10px 18px;
+  border-top: 1px solid rgba(245, 190, 140, 0.10);
+  background: rgba(40, 27, 19, 0.55);
+}
+.job label { font-size: 12px; color: #E9D9C8; }
+progressbar.job-bar > trough { min-height: 5px; border-radius: 4px; border: none; background-color: rgba(255, 220, 190, 0.10); background-image: none; }
+progressbar.job-bar > trough > progress { min-height: 5px; border-radius: 4px; border: none; background-color: @ACCENT@; background-image: none; }
+.dialog-title { font-size: 15px; font-weight: 650; }
+.side-eject { background: transparent; border: none; box-shadow: none; border-radius: 10px; min-width: 30px; min-height: 30px; padding: 0; margin-right: 6px; }
+.side-eject .icon { color: #BFA894; font-size: 18px; }
+.side-eject:hover { background: rgba(245, 160, 90, 0.14); }
+.side-eject:hover .icon { color: @ACCENT@; }
+
+/* ── панель фильтров ── */
+.filter-bar { padding: 0 14px 10px 14px; }
+.chip-label { color: #BFA894; font-size: 12px; margin-right: 4px; min-width: 64px; }
+.chip, menubutton.chip > button {
+  background: rgba(255, 220, 190, 0.05);
+  border: 1px solid rgba(245, 190, 140, 0.10);
+  border-radius: 999px;
+  padding: 3px 12px;
+  min-height: 0;
+  color: #E8D8C8;
+  font-size: 12.5px;
+  box-shadow: none;
+  transition: background 150ms, border-color 150ms, color 150ms;
+}
+.chip:hover, menubutton.chip > button:hover { background: rgba(245, 160, 90, 0.12); border-color: rgba(245, 160, 90, 0.30); }
+.chip:checked, menubutton.chip.active > button {
+  background: @ACCENT@;
+  border-color: @ACCENT@;
+  color: #2B1A0E;
+}
+.chip.reset { color: #BFA894; }
+.range-pop calendar { border-radius: 12px; }
+.range-pop button.suggested { background: @ACCENT@; color: #2B1A0E; border-radius: 10px; padding: 6px 14px; }
+.tool.active, .tool.active:checked { background: rgba(245, 160, 90, 0.20); }
+.tool.active .icon { color: @ACCENT@; }
+/* текст строк — явно светлый (глобальная тема GTK не должна перекрашивать) */
+.lrow > label, .cell .name { color: #F4E7DA; }
+.lrow > label.dim { color: #BFA894; }
+.chip > label, menubutton.chip > button label, .chip label { color: #E8D8C8; }
+.chip:checked > label, .chip:checked label, menubutton.chip.active > button label { color: #2B1A0E; }
+.chip.reset > label { color: #BFA894; }
+menubutton.chip > button arrow { color: #BFA894; }
+menubutton.chip { background: none; border: none; padding: 0; box-shadow: none; }

@@ -1,0 +1,5 @@
+/target
+*.bak*
+__pycache__/
+*.pyc
+/dist/

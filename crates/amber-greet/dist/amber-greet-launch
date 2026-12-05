@@ -1,0 +1,12 @@
+#!/bin/sh
+# Запускается greetd от пользователя greeter: Hyprland + экран входа Amber Greet.
+# Если графический экран не поднялся или упал — запасной текстовый вход (agreety).
+rm -f "$XDG_RUNTIME_DIR/amber-greet.ok"
+LOG=/var/cache/amber-greet/hyprland.log
+[ -f "$LOG" ] && mv -f "$LOG" "$LOG.old"
+if [ -n "$XDG_RUNTIME_DIR" ]; then
+    Hyprland -c /etc/amber-greet/hyprland.lua >"$LOG" 2>&1
+fi
+[ -e "$XDG_RUNTIME_DIR/amber-greet.ok" ] && exit 0
+printf '\n  Amber Greet не запустился (лог: %s).\n  Текстовый вход:\n\n' "$LOG"
+exec agreety --cmd start-hyprland

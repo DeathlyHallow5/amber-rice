@@ -1,0 +1,21 @@
+[Desktop Entry]
+Type=Application
+Name=Amber Panel
+GenericName=Control panel
+GenericName[ru]=Панель управления
+GenericName[pl]=Panel sterowania
+Comment=System overview, task manager, sound, network, packages, disks, security, rice settings
+Comment[ru]=Обзор системы, диспетчер задач, звук, сеть, пакеты, диски, безопасность, настройки райса
+Exec=@BIN@/amber-panel
+Icon=utilities-system-monitor
+Terminal=false
+Categories=System;Monitor;Settings;
+Actions=tasks;
+Keywords=task;manager;process;settings;диспетчер;задачи;панель;настройки;
+StartupWMClass=dev.amber.Panel
+
+[Desktop Action tasks]
+Name=Task manager
+Name[ru]=Диспетчер задач
+Name[pl]=Menedżer zadań
+Exec=@BIN@/amber-panel --page tasks

@@ -1,0 +1,98 @@
+/* Amber Tools — тёплое стекло */
+@define-color amber #F5A05A;
+@define-color fg #F4E7DA;
+@define-color fg_dim #BFA894;
+@define-color glass rgba(26, 17, 12, 0.88);
+@define-color edge rgba(245, 160, 90, 0.22);
+
+window { font-family: "Rubik", sans-serif; color: @fg; }
+window.amber-shot { background: #000; }
+window.amber-dim { background: rgba(12, 8, 5, 0.55); }
+.icon { font-family: "Material Symbols Rounded"; font-size: 20px; color: @amber; }
+.dim, .foot { color: @fg_dim; }
+.foot { font-size: 13px; }
+
+.shot-hint {
+  background: @glass; border: 1px solid @edge; border-radius: 999px;
+  padding: 8px 18px; font-size: 14px;
+}
+.shot-bar {
+  background: @glass; border: 1px solid @edge; border-radius: 16px;
+  padding: 5px; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+}
+button.shot-btn {
+  background: none; border: none; box-shadow: none; color: @fg;
+  border-radius: 11px; padding: 7px 12px; min-height: 0;
+}
+button.shot-btn:hover { background: alpha(@amber, 0.18); }
+button.shot-btn:first-child { background: @amber; color: #2B1A0E; }
+button.shot-btn:first-child .icon { color: #2B1A0E; }
+
+.panel {
+  background: @glass; border: 1px solid @edge; border-radius: 24px;
+  padding: 18px; box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+}
+.panel-title { font-size: 18px; font-weight: 600; }
+entry.search, searchentry.search {
+  background: rgba(10, 6, 4, 0.6); color: @fg; caret-color: @amber;
+  border: 1px solid alpha(@amber, 0.2); border-radius: 14px; min-height: 42px; padding: 0 12px;
+  box-shadow: none; outline: none;
+}
+searchentry.search:focus-within { border-color: alpha(@amber, 0.7); }
+button.ghost { background: none; border: 1px solid @edge; border-radius: 10px; color: @fg_dim; box-shadow: none; padding: 4px 10px; min-height: 0; }
+button.ghost:hover, button.ghost.armed { background: alpha(#FF8A7A, 0.2); color: #FFB3A6; border-color: alpha(#FF8A7A, 0.5); }
+
+list.clip-list, .clip-list { background: none; }
+row.clip-row {
+  color: @fg;
+  background: rgba(255, 230, 210, 0.04); border-radius: 12px; padding: 10px 12px; margin-bottom: 6px;
+  border: 1px solid transparent; outline: none;
+}
+row.clip-row:hover { background: rgba(255, 230, 210, 0.08); }
+row.clip-row:selected { background: alpha(@amber, 0.16); border-color: alpha(@amber, 0.55); color: @fg; }
+
+flowbox.ov-flow > flowboxchild { padding: 0; border-radius: 20px; background: none; outline: none; }
+.ov-card {
+  background: @glass; border: 1px solid @edge; border-radius: 20px; padding: 12px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+}
+flowboxchild:hover .ov-card { border-color: alpha(@amber, 0.5); }
+flowboxchild:selected .ov-card { border-color: @amber; background: rgba(60, 38, 24, 0.92); box-shadow: 0 0 0 2px alpha(@amber, 0.35), 0 10px 30px rgba(0, 0, 0, 0.4); }
+.ov-title { font-size: 14px; }
+.ov-ws { background: alpha(@amber, 0.18); color: @amber; border-radius: 8px; padding: 1px 8px; font-size: 12px; font-weight: 600; }
+.ov-thumb { border-radius: 12px; background: rgba(0, 0, 0, 0.3); }
+scrolledwindow, viewport, flowbox, list { background: none; }
+window.amber-popup { background: transparent; }
+button.x-btn { background: none; border: none; box-shadow: none; min-width: 30px; min-height: 30px; padding: 0; border-radius: 999px; }
+button.x-btn .icon { color: @fg_dim; font-size: 18px; }
+button.x-btn:hover { background: alpha(@amber, 0.18); }
+button.x-btn:hover .icon { color: @amber; }
+
+/* ─── пипетка ─── */
+.col-swatch { border-radius: 18px; padding: 14px 18px; border: 1px solid rgba(255, 255, 255, 0.08); }
+.col-hex { font-family: "JetBrains Mono", monospace; font-size: 30px; font-weight: 700; color: inherit; }
+.col-shades { margin-top: -2px; }
+button.col-shade, button.col-chip {
+  min-height: 26px; min-width: 0; padding: 0; border-radius: 9px; box-shadow: none;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+button.col-chip { min-height: 28px; border-radius: 999px; }
+button.col-shade:hover, button.col-chip:hover { border-color: rgba(255, 255, 255, 0.6); }
+button.col-shade.current, button.col-chip.current { border: 2px solid @fg; }
+button.col-row {
+  background: rgba(255, 230, 210, 0.04); border: 1px solid transparent; border-radius: 12px;
+  padding: 8px 12px; box-shadow: none; color: @fg; min-height: 0;
+}
+button.col-row:hover { background: alpha(@amber, 0.14); border-color: alpha(@amber, 0.45); }
+.col-key { color: @amber; font-weight: 600; font-size: 13px; }
+.col-val { font-family: "JetBrains Mono", monospace; font-size: 14px; }
+.col-num { color: @fg_dim; font-size: 12px; background: rgba(255, 230, 210, 0.06); border-radius: 6px; padding: 0 6px; }
+.col-sub { color: @fg_dim; font-size: 13px; margin-top: 4px; }
+button.col-pick {
+  background: alpha(@amber, 0.16); color: @fg; border: 1px solid alpha(@amber, 0.4);
+  border-radius: 12px; padding: 4px 12px; min-height: 0; box-shadow: none;
+}
+button.col-pick:hover { background: alpha(@amber, 0.28); }
+button.col-pick .icon { font-size: 17px; }
+.col-toast { transition: color 200ms; }
+.col-toast.on { color: @amber; }

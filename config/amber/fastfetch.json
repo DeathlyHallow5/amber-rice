@@ -1,0 +1,96 @@
+{
+  "on_start": true,
+  "logo": "small",
+  "icons": true,
+  "bars": true,
+  "modules": [
+    {
+      "id": "title",
+      "on": true
+    },
+    {
+      "id": "separator",
+      "on": true
+    },
+    {
+      "id": "os",
+      "on": true
+    },
+    {
+      "id": "kernel",
+      "on": true
+    },
+    {
+      "id": "uptime",
+      "on": true
+    },
+    {
+      "id": "packages",
+      "on": true
+    },
+    {
+      "id": "wm",
+      "on": true
+    },
+    {
+      "id": "terminal",
+      "on": true
+    },
+    {
+      "id": "shell",
+      "on": true
+    },
+    {
+      "id": "cpu",
+      "on": true
+    },
+    {
+      "id": "gpu",
+      "on": true
+    },
+    {
+      "id": "memory",
+      "on": true
+    },
+    {
+      "id": "disk",
+      "on": true
+    },
+    {
+      "id": "break",
+      "on": true
+    },
+    {
+      "id": "colors",
+      "on": true
+    },
+    {
+      "id": "host",
+      "on": false
+    },
+    {
+      "id": "terminalfont",
+      "on": false
+    },
+    {
+      "id": "display",
+      "on": false
+    },
+    {
+      "id": "swap",
+      "on": false
+    },
+    {
+      "id": "localip",
+      "on": false
+    },
+    {
+      "id": "media",
+      "on": false
+    },
+    {
+      "id": "datetime",
+      "on": false
+    }
+  ]
+}

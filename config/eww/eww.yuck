@@ -1,0 +1,668 @@
+;; ─────────────────────────────────────────────────────────────
+;;  Amber glass bar — eww
+;;  Toggle: eww-bar   (Super+J)
+;;  Popups: center (notifications + controls), music, calendar
+;; ─────────────────────────────────────────────────────────────
+
+(defvar S "@HOME@/.config/eww/scripts")
+
+;; ---------- data ----------
+(deflisten workspaces :initial "[]"  "@HOME@/.config/eww/scripts/hypr.py workspaces")
+(deflisten kblayout   :initial "--"  "@HOME@/.config/eww/scripts/hypr.py layout")
+(deflisten volume     :initial "{\"vol\":0,\"muted\":false,\"mic\":0,\"micmuted\":false}" "@HOME@/.config/eww/scripts/volume.sh listen")
+(deflisten media      :initial "{\"status\":\"\",\"title\":\"\",\"artist\":\"\",\"art\":\"\",\"length\":0,\"player\":\"\"}" "@HOME@/.config/eww/scripts/media.py")
+(deflisten netspeed   :initial "{\"down\":\"0B\",\"up\":\"0B\",\"downb\":0,\"upb\":0}" "@HOME@/.config/eww/scripts/netspeed.sh")
+(deflisten cava       :initial "" "@HOME@/.config/eww/scripts/cava.sh")
+(deflisten notifs     :initial "{\"count\":0,\"items\":[]}" "@HOME@/.config/eww/scripts/notifs.py")
+
+(defpoll gpu     :interval "3s"  :initial "{\"ok\":false,\"util\":0,\"temp\":0,\"mem\":0,\"memtotal\":1,\"power\":0}" "@HOME@/.config/eww/scripts/gpu.sh")
+(defpoll battery :interval "30s" :initial "{\"has\":false,\"pct\":0,\"status\":\"\",\"icon\":\"battery_full\"}" "@HOME@/.config/eww/scripts/battery.sh")
+(defpoll net     :interval "5s"  :initial "{\"type\":\"none\",\"name\":\"\",\"ip\":\"\",\"hasvpn\":false,\"vpn\":false,\"vpnloc\":\"\"}" "@HOME@/.config/eww/scripts/net.sh")
+(defpoll weather :interval "15m" :initial "{\"ok\":false,\"temp\":\"--\",\"icon\":\"cloud\",\"desc\":\"\"}" "@HOME@/.config/eww/scripts/weather.sh")
+(defpoll privacy :interval "2s"  :initial "{\"mic\":false,\"micapps\":\"\",\"screen\":false,\"screenapps\":\"\",\"cam\":false,\"camapps\":\"\",\"any\":false}" "@HOME@/.config/eww/scripts/privacy.py")
+(defpoll ping    :interval "30s" :initial "…" "@HOME@/.config/eww/scripts/ping.sh")
+(defpoll toggles :interval "3s"  :initial "{\"dnd\":false,\"vpn\":false,\"awake\":false,\"uptime\":\"\"}" "@HOME@/.config/eww/scripts/toggles.sh status")
+(defpoll time    :interval "5s"  "date '+%H:%M'")
+(deflisten date      :initial "" "@HOME@/.local/bin/amber-panel --eww-date short --watch")
+(deflisten date_long :initial "" "@HOME@/.local/bin/amber-panel --eww-date long --watch")
+;; строки интерфейса на языке райса (Amber Panel → Райс → Язык); ключи — в ~/code/amber-panel/src/eww.rs
+(deflisten tr :initial "{\"awake_off\":\"Не засыпать (экран не гаснет, сон отключён)\",\"awake_on\":\"Не засыпать: включено (клик — выключить)\",\"calendar\":\"Календарь\",\"cam\":\"Камера\",\"cancel\":\"Отмена\",\"clear\":\"Очистить\",\"click_copy\":\"Клик — скопировать\",\"click_forecast\":\"клик: прогноз\",\"clip_history\":\"История буфера обмена\",\"clipboard\":\"Буфер обмена\",\"containers\":\"Контейнеры\",\"delete\":\"Удалить\",\"dismiss\":\"Убрать\",\"dnd\":\"Не беспокоить\",\"dnd_on\":\"Не беспокоить включено\",\"empty\":\"Пусто\",\"f_code\":\"Код\",\"f_documents\":\"Документы\",\"f_downloads\":\"Загрузки\",\"f_home\":\"Домашняя\",\"f_pictures\":\"Картинки\",\"f_videos\":\"Видео\",\"feels\":\"Ощущ.\",\"feels_like\":\"ощущается как\",\"folders\":\"Папки\",\"image\":\"Изображение\",\"kb_tip\":\"Раскладка (клик — сменить)\",\"keys\":\"Клавиши\",\"kmh\":\"км/ч\",\"lang\":\"ru\",\"launcher\":\"Лаунчер\",\"loading\":\"Загрузка…\",\"lock\":\"Заблокировать\",\"logs\":\"Логи\",\"mic\":\"Микрофон\",\"no_notifs\":\"Нет уведомлений\",\"notifications\":\"Уведомления\",\"of\":\"из\",\"off\":\"Выкл\",\"on\":\"Вкл\",\"open_player\":\"Открыть плеер\",\"open_tasks\":\"Открыть диспетчер задач\",\"panel\":\"Панель\",\"ping\":\"пинг\",\"poweroff2\":\"Выключить (нажми дважды)\",\"press_again\":\"Нажми ещё раз для подтверждения\",\"q_poweroff\":\"Выключить компьютер?\",\"q_reboot\":\"Перезагрузить компьютер?\",\"q_suspend\":\"Уйти в сон?\",\"reboot2\":\"Перезагрузка (нажми дважды)\",\"restart\":\"Перезапустить\",\"rice\":\"Райс\",\"running\":\"Запущена\",\"running_n\":\"запущено\",\"screen\":\"Экран\",\"silence\":\"Тишина\",\"snd_apps\":\"Приложения\",\"snd_in\":\"Ввод\",\"snd_more\":\"Расширенные настройки\",\"snd_none\":\"Сейчас ничего не играет\",\"snd_out\":\"Вывод\",\"sound\":\"Звук\",\"start\":\"Запустить\",\"stop\":\"Остановить\",\"suspend2\":\"Сон (нажми дважды)\",\"system\":\"Система\",\"uptime\":\"Аптайм\",\"vol_hint\":\"(клик — панель звука, скролл — изменить, средняя кнопка — mute)\",\"volume\":\"Громкость\",\"vpn_off\":\"VPN: отключён\",\"vpn_on\":\"VPN: подключён\",\"w_cold\":\"Холодно. Самое время для горячего чая и тёплого пледа.\",\"w_cool\":\"Прохладно — не забудь куртку.\",\"w_hot\":\"Жарко. Пей больше воды.\",\"w_nice\":\"Отличная погода, чтобы выйти пройтись.\",\"wallpapers\":\"Обои\",\"workspace\":\"Рабочий стол\",\"yes\":\"Да\"}" "@HOME@/.local/bin/amber-panel --eww-i18n --watch")
+(defpoll media_pos :interval "1s" :initial "0" :run-while {media.title != ""}
+  "@HOME@/.config/eww/scripts/mediactl.sh position")
+
+;; CPU package temperature from eww's built-in sensors
+(defvar popup_open "")
+(defpoll dockerinfo :interval "10s" :initial "{\"ok\":false,\"running\":0,\"total\":0,\"items\":[]}" "@HOME@/.config/eww/scripts/docker.py")
+(defpoll dockerstats :interval "4s" :initial "{\"ok\":false,\"running\":0,\"total\":0,\"items\":[]}" :run-while {popup_open == "docker"} "@HOME@/.config/eww/scripts/docker.py stats")
+(defpoll forecast :interval "20m" :initial "{\"ok\":false}" "@HOME@/.config/eww/scripts/forecast.py")
+(defpoll audio :interval "1s" :initial "{\"sinks\":[],\"sources\":[],\"apps\":[]}" :run-while {popup_open == "sound"} "@HOME@/.local/bin/amber-panel --eww-audio")
+(defpoll clips :interval "2s" :initial "{\"count\":0,\"items\":[]}" :run-while {popup_open == "clip"} "@HOME@/.config/eww/scripts/clip.py list")
+
+(defpoll sysinfo :interval "60s" :initial "{\"user\":\"\",\"host\":\"\",\"kernel\":\"\",\"pkgs\":\"\",\"uptime\":\"\",\"avatar\":\"\",\"initial\":\"\"}" :run-while {popup_open == "dashboard"} "@HOME@/.config/eww/scripts/sysinfo.sh")
+(defpoll quote :interval "10m" :initial "{\"text\":\"\",\"author\":\"\"}" "@HOME@/.config/eww/scripts/quote.sh")
+
+(defvar cpu_temp_key "CORETEMP_PACKAGE_ID_0")
+;; power action waiting for confirmation ("" = none)
+(defvar power_confirm "")
+
+;; ---------- small building blocks ----------
+(defwidget icon [name ?class]
+  (label :class "icon ${class}" :text name))
+
+;; circular resource indicator: ring + icon, value, optional temperature
+(defwidget ring [value icon text sub warn subwarn tip]
+  (box :class "res" :space-evenly false :spacing 5 :tooltip tip
+    (overlay
+      (circular-progress :class "ring ${warn ? 'warn' : ''}" :width 26 :height 26
+                         :value {value > 100 ? 100 : value}
+                         :thickness 3 :start-at 75 :clockwise true)
+      (label :class "icon ring-icon" :text icon))
+    (label :class "res-val" :text text)
+    (label :class "res-sub ${subwarn ? 'warn' : ''}" :visible {sub != ""} :text sub)))
+
+;; ═════════════════════════ BAR MODULES ═════════════════════════
+(defwidget workspaces []
+  (eventbox :onscroll "[ {} = up ] && hyprctl dispatch 'hl.dsp.focus({workspace = \"r-1\"})' || hyprctl dispatch 'hl.dsp.focus({workspace = \"r+1\"})'"
+    (box :class "pill ws" :space-evenly false :spacing 4
+      (for w in workspaces
+        (button :class "ws-btn ${w.active ? 'active' : (w.occupied ? 'occupied' : 'empty')}"
+                :onclick "hyprctl dispatch 'hl.dsp.focus({workspace = ${w.id}})'"
+                :tooltip {w.occupied ? "${w.id}: ${w.names}" : "${tr.workspace} ${w.id}"}
+          (box :space-evenly false :spacing 3 :halign "center"
+            (label :class "ws-num" :visible {arraylength(w.icons) == 0} :text "${w.id}")
+            (for ic in {w.icons}
+              (image :class "ws-icon" :path ic :image-width 18 :image-height 18))
+            (label :class "ws-more" :visible {w.more > 0} :text "+${w.more}")))))))
+
+(defwidget media-mod []
+  (eventbox :onscroll "${S}/mediactl.sh vol {}" :onrightclick "${S}/mediactl.sh raise"
+            :visible {media.title != ""}
+  (box :class "pill media ${media.status == 'Playing' ? 'playing' : ''}" :space-evenly false :spacing 8
+    (box :class "mini-cover" :valign "center"
+         :style {media.art != "" ? "background-image: url('${media.art}');" : ""}
+      (label :class "icon mini-ph" :visible {media.art == ""} :text "music_note"))
+    (button :class "media-btn" :onclick "${S}/mediactl.sh previous" (icon :name "skip_previous"))
+    (button :class "media-btn play" :onclick "${S}/mediactl.sh play-pause"
+      (icon :name {media.status == "Playing" ? "pause" : "play_arrow"}))
+    (button :class "media-btn" :onclick "${S}/mediactl.sh next" (icon :name "skip_next"))
+    (label :class "viz" :visible {media.status == "Playing"} :text cava)
+    (button :class "media-title-btn" :onclick "${S}/popup.sh music" :tooltip {tr.open_player}
+      (box :orientation "v" :space-evenly false :valign "center" :spacing 3
+        (label :class "media-title" :limit-width 38 :xalign 0
+               :text {media.artist != "" ? "${media.artist} • ${media.title}" : media.title})
+        (progress :class "mini-prog" :value {media.length > 0 ? media_pos * 100 / media.length : 0}))))))
+
+(defwidget clock []
+  (button :class "pill clock" :onclick "${S}/popup.sh calendar" :tooltip {tr.calendar}
+    (box :space-evenly false :spacing 10
+      (label :class "time" :text time)
+      (label :class "dot" :text "•")
+      (label :class "date" :text date))))
+
+(defwidget resources []
+  (eventbox :cursor "pointer" :onclick "@HOME@/.local/bin/amber-panel --page tasks &"
+            :onrightclick "@HOME@/.local/bin/amber-panel --page overview &"
+  (box :class "pill resources" :space-evenly false :spacing 12
+    (ring :value {EWW_RAM.used_mem_perc}
+          :icon "memory" :text "${round(EWW_RAM.used_mem_perc, 0)}" :sub ""
+          :warn {EWW_RAM.used_mem_perc >= 90} :subwarn false
+          :tip "RAM: ${round(EWW_RAM.used_mem / 1073741824, 1)} / ${round(EWW_RAM.total_mem / 1073741824, 1)} GB")
+    (ring :value {EWW_CPU.avg}
+          :icon "planner_review" :text "${round(EWW_CPU.avg, 0)}"
+          :sub "${round(EWW_TEMPS[cpu_temp_key] ?: 0, 0)}°"
+          :warn {EWW_CPU.avg >= 90} :subwarn {(EWW_TEMPS[cpu_temp_key] ?: 0) >= 90}
+          :tip "CPU: ${round(EWW_CPU.avg, 0)}%  •  ${round(EWW_TEMPS[cpu_temp_key] ?: 0, 0)}°C")
+    (ring :value {gpu.util}
+          :icon "monitor" :text "${gpu.util}" :sub "${gpu.temp}°"
+          :warn false :subwarn {gpu.temp >= 83}
+          :tip "GPU: ${gpu.util}%  •  ${gpu.temp}°C  •  VRAM ${round(gpu.mem / 1024, 1)} / ${round(gpu.memtotal / 1024, 0)} GB  •  ${gpu.power} W"))))
+
+(defwidget privacy-mod []
+  (revealer :reveal {privacy.any} :transition "slideleft" :duration "250ms"
+    (box :class "pill privacy" :space-evenly false :spacing 6
+         :tooltip "${privacy.mic ? tr.mic + ': ' + privacy.micapps + '   ' : ''}${privacy.cam ? tr.cam + ': ' + privacy.camapps + '   ' : ''}${privacy.screen ? tr.screen + ': ' + privacy.screenapps : ''}"
+      (label :class "pv-dot" :text "●")
+      (box :visible {privacy.mic}    (icon :name "mic"))
+      (box :visible {privacy.cam}    (icon :name "videocam"))
+      (box :visible {privacy.screen} (icon :name "screen_record")))))
+
+(defwidget weather-mod []
+  (button :class "pill weather" :onclick "${S}/popup.sh weatherpop" :tooltip "${weather.desc} — ${tr.click_forecast}"
+    (box :space-evenly false :spacing 6
+      (icon :name {weather.icon})
+      (label :text {weather.temp}))))
+
+(defwidget docker-mod []
+  (button :class "pill docker ${dockerinfo.running > 0 ? 'on' : ''}" :visible {dockerinfo.total > 0}
+          :onclick "${S}/popup.sh docker" :tooltip "Docker: ${dockerinfo.running} ${tr.of} ${dockerinfo.total} ${tr.running_n}"
+    (box :space-evenly false :spacing 6
+      (icon :name "deployed_code")
+      (label :class "dk-count" :text "${dockerinfo.running}"))))
+
+(defwidget clip-btn []
+  (button :class "pill clipbtn" :onclick "${S}/popup.sh clip" :tooltip {tr.clip_history}
+    (icon :name "content_paste")))
+
+(defwidget status []
+  (box :class "pill status" :space-evenly false :spacing 12
+    (button :class "kb" :valign "center" :onclick "hyprctl switchxkblayout all next" :tooltip {tr.kb_tip}
+      (label :text kblayout))
+    (eventbox :onscroll "${S}/volume.sh {}" :onclick "${S}/popup.sh sound" :onmiddleclick "${S}/volume.sh mute"
+              :onrightclick "pavucontrol &"
+              :tooltip "${tr.volume} ${volume.vol}% ${tr.vol_hint}"
+      (box :class "vol ${volume.muted ? 'muted' : ''}" :space-evenly false :spacing 4
+        (icon :name {volume.muted ? "volume_off" : volume.vol < 35 ? "volume_down" : "volume_up"})
+        (label :text "${volume.vol}")))
+    (button :class "bat ${battery.pct <= 15 && battery.status != 'Charging' ? 'low' : ''} ${battery.status == 'Charging' ? 'charging' : ''}"
+            :visible {battery.has} :onclick "amber-panel --page overview &"
+            :tooltip "${battery.pct}% ${battery.status}"
+      (box :space-evenly false :spacing 4
+        (icon :name {battery.icon})
+        (label :text "${battery.pct}")))
+    (eventbox :onclick "amber-panel --page network &"
+    (box :class "net ${net.type}" :space-evenly false :spacing 6
+         :tooltip "${net.name}  •  ${net.ip}  •  ${tr.ping} ${ping}"
+      (icon :name {net.type == "ethernet" ? "lan" : net.type == "wifi" ? "wifi" : "signal_disconnected"})
+      (box :class "netspeed" :orientation "v" :space-evenly false :valign "center"
+        (label :class "ns down ${netspeed.downb > 1048576 ? 'busy' : ''}" :xalign 0 :text "↓ ${netspeed.down}")
+        (label :class "ns up ${netspeed.upb > 1048576 ? 'busy' : ''}" :xalign 0 :text "↑ ${netspeed.up}"))))
+    (box :class "vpn ${net.vpn ? 'on' : 'off'}" :visible {net.hasvpn}
+         :tooltip {net.vpn ? "${tr.vpn_on} (${net.vpnloc})" : tr.vpn_off}
+      (icon :name {net.vpn ? "vpn_lock" : "vpn_key_off"}))))
+
+(defpoll traycount :interval "3s" :initial "0" "@HOME@/.config/eww/scripts/tray.sh")
+(defwidget tray []
+  (box :class "pill tray" :visible {traycount > 0}
+    (systray :spacing 8 :icon-size 16 :prepend-new true)))
+
+(defwidget bell []
+  (button :class "pill bell ${notifs.count > 0 ? 'has' : ''} ${toggles.dnd ? 'dnd' : ''}"
+          :onclick "${S}/popup.sh center"
+          :tooltip {toggles.dnd ? tr.dnd_on : "${tr.notifications}: ${notifs.count}"}
+    (box :space-evenly false :spacing 5
+      (icon :name {toggles.dnd ? "notifications_off" : notifs.count > 0 ? "notifications_unread" : "notifications"})
+      (label :class "bell-count" :visible {notifs.count > 0} :text "${notifs.count}"))))
+
+;; ═════════════════════════ BAR LAYOUT ═════════════════════════
+(defwidget bar []
+  (centerbox :class "bar"
+    (box :halign "start" :space-evenly false :spacing 8
+      (workspaces)
+      (media-mod))
+    (box :halign "center"
+      (clock))
+    (box :halign "end" :space-evenly false :spacing 8
+      (privacy-mod)
+      (resources)
+      (docker-mod)
+      (weather-mod)
+      (status)
+      (tray)
+      (clip-btn)
+      (bell))))
+
+(defwindow bar
+  :monitor 0
+  :namespace "eww-bar"
+  :geometry (geometry :x "0px" :y "6px" :width "100%" :height "40px" :anchor "top center")
+  :stacking "fg"
+  :exclusive true
+  :focusable false
+  (bar))
+
+;; ═════════════════════════ CONTROL / NOTIFICATION CENTER ═════════════════════════
+(defwidget power-btn [action icon tip]
+  (button :class "pw-btn ${action} ${power_confirm == action ? 'confirm' : ''}" :tooltip tip
+          :onclick {power_confirm == action
+                    ? "${S}/toggles.sh power ${action}; @HOME@/.local/bin/eww update power_confirm=''"
+                    : action == "lock" ? "${S}/toggles.sh power lock"
+                    : "@HOME@/.local/bin/eww update power_confirm=${action}"}
+    (icon :name {power_confirm == action ? "check" : icon})))
+
+(defwidget qtile [active icon label sub onclick]
+  (button :class "qtile ${active ? 'active' : ''}" :onclick onclick
+    (box :orientation "v" :space-evenly false :spacing 2 :halign "start"
+      (icon :name icon)
+      (label :class "qt-label" :xalign 0 :text label)
+      (label :class "qt-sub" :xalign 0 :limit-width 16 :text sub))))
+
+(defwidget slider [icon value muted onchange onmute tip]
+  (box :class "slider-row ${muted ? 'muted' : ''}" :space-evenly false :spacing 10
+    (button :class "sl-icon" :onclick onmute :tooltip tip (icon :name icon))
+    (scale :class "slider" :hexpand true :min 0 :max 101 :value value :onchange onchange)
+    (label :class "sl-val" :text "${value}%")))
+
+(defwidget notif-card [n]
+  (box :class "ncard ${n.urgent ? 'urgent' : ''}" :space-evenly false :spacing 12
+    (image :class "n-icon" :icon {n.icon} :icon-size "dnd" :valign "start")
+    (box :orientation "v" :space-evenly false :spacing 2 :hexpand true
+      (box :space-evenly false :spacing 6
+        (label :class "n-app" :xalign 0 :hexpand true :limit-width 30 :text {n.app})
+        (label :class "n-ago" :text {n.ago}))
+      (label :class "n-summary" :xalign 0 :wrap true :limit-width 120 :text {n.summary})
+      (label :class "n-body" :xalign 0 :wrap true :visible {n.body != ""} :limit-width 300 :text {n.body}))
+    (button :class "n-close" :valign "start" :tooltip {tr.dismiss}
+            :onclick "$HOME/.local/bin/amber-notify --dismiss ${n.id}"
+      (icon :name "close"))))
+
+(defwidget center []
+  (box :class "popup center" :orientation "v" :space-evenly false :spacing 14
+    ;; header: clock + power
+    (box :class "c-head" :space-evenly false
+      (box :orientation "v" :space-evenly false :hexpand true
+        (label :class "c-time" :xalign 0 :text time)
+        (label :class "c-date" :xalign 0 :text date_long)
+        (label :class "c-uptime" :xalign 0 :text "${tr.uptime}: ${toggles.uptime}"))
+      (box :class "power" :space-evenly false :spacing 6 :valign "center"
+        (power-btn :action "lock"     :icon "lock"                  :tip {tr.lock})
+        (power-btn :action "suspend"  :icon "bedtime"               :tip {tr.suspend2})
+        (power-btn :action "reboot"   :icon "restart_alt"           :tip {tr.reboot2})
+        (power-btn :action "poweroff" :icon "power_settings_new"    :tip {tr.poweroff2})))
+    (revealer :reveal {power_confirm != ""} :transition "slidedown"
+      (box :class "confirm-row" :space-evenly false :spacing 8
+        (label :hexpand true :xalign 0
+               :text {power_confirm == "poweroff" ? tr.q_poweroff :
+                      power_confirm == "reboot" ? tr.q_reboot : tr.q_suspend})
+        (button :class "cf-yes" :onclick "${S}/toggles.sh power ${power_confirm}; @HOME@/.local/bin/eww update power_confirm=''" {tr.yes})
+        (button :class "cf-no"  :onclick "@HOME@/.local/bin/eww update power_confirm=''" {tr.cancel})))
+    ;; quick toggles
+    (box :class "qgrid" :spacing 8
+      (qtile :active {toggles.dnd} :icon {toggles.dnd ? "do_not_disturb_on" : "do_not_disturb_off"}
+             :label {tr.dnd} :sub {toggles.dnd ? tr.on : tr.off}
+             :onclick "${S}/toggles.sh dnd")
+      (box :visible {net.hasvpn}
+        (qtile :active {toggles.vpn} :icon "vpn_lock"
+               :label "VPN" :sub {toggles.vpn ? (net.vpnloc != "" ? net.vpnloc : tr.on) : tr.off}
+               :onclick "${S}/toggles.sh vpn &"))
+      (qtile :active {!volume.micmuted} :icon {volume.micmuted ? "mic_off" : "mic"}
+             :label {tr.mic} :sub {volume.micmuted ? tr.off : tr.on}
+             :onclick "${S}/volume.sh mic-mute"))
+    ;; sliders
+    (box :class "card sliders" :orientation "v" :space-evenly false :spacing 6
+      (slider :icon {volume.muted ? "volume_off" : "volume_up"} :value {volume.vol} :muted {volume.muted}
+              :onchange "${S}/volume.sh set {}" :onmute "${S}/volume.sh mute" :tip {tr.sound})
+      (slider :icon {volume.micmuted ? "mic_off" : "mic"} :value {volume.mic} :muted {volume.micmuted}
+              :onchange "${S}/volume.sh mic-set {}" :onmute "${S}/volume.sh mic-mute" :tip {tr.mic}))
+    ;; notifications
+    (box :class "n-head" :space-evenly false
+      (label :class "n-title" :hexpand true :xalign 0 :text {tr.notifications})
+      (label :class "n-badge" :visible {notifs.count > 0} :text "${notifs.count}")
+      (button :class "n-clear" :visible {notifs.count > 0}
+              :onclick "$HOME/.local/bin/amber-notify --clear"
+        (box :space-evenly false :spacing 4 (icon :name "clear_all") (label :text {tr.clear}))))
+    (scroll :class "n-scroll" :vscroll true :hscroll false :height 380
+      (box :orientation "v" :space-evenly false :spacing 8
+        (box :class "n-empty" :orientation "v" :space-evenly false :spacing 6 :visible {notifs.count == 0} :valign "center"
+          (icon :name "notifications_paused" :class "big")
+          (label :text {tr.no_notifs}))
+        (for n in {notifs.items}
+          (notif-card :n n))))))
+
+(defwindow center
+  :monitor 0
+  :namespace "eww-popup"
+  :geometry (geometry :x "10px" :y "8px" :width "420px" :anchor "top right")
+  :stacking "overlay"
+  :exclusive false
+  :focusable false
+  (center))
+
+;; ═════════════════════════ MUSIC POPUP ═════════════════════════
+;; cover art doubles as the card background (darkened by a gradient)
+(defwidget music []
+  (box :class "popup music" :orientation "v" :space-evenly false :spacing 14
+       :style {media.art != "" ? "background-image: linear-gradient(to bottom, rgba(24,14,9,0.70), rgba(20,12,8,0.94)), url('${media.art}');" : ""}
+    (box :space-evenly false :spacing 16
+      (box :class "cover" :width 132 :height 132
+           :style {media.art != "" ? "background-image: url('${media.art}');" : ""}
+        (label :class "icon cover-ph" :visible {media.art == ""} :text "music_note"))
+      (box :orientation "v" :space-evenly false :spacing 6 :hexpand true :valign "center"
+        (box :space-evenly false :spacing 6
+          (button :class "m-chip" :onclick "${S}/mediactl.sh raise" :tooltip {tr.open_player}
+            (box :space-evenly false :spacing 4
+              (icon :name {media.status == "Playing" ? "graphic_eq" : "pause_circle"})
+              (label :text {media.player})))
+          (box :hexpand true)
+          (label :class "viz big" :visible {media.status == "Playing"} :text cava))
+        (label :class "m-title" :xalign 0 :limit-width 24 :wrap false :text {media.title})
+        (label :class "m-artist" :xalign 0 :limit-width 30 :text {media.artist})))
+    (box :orientation "v" :space-evenly false :spacing 2
+      (scale :class "m-progress" :min 0 :max {media.length > 0 ? media.length : 1}
+             :value {media_pos} :onchange "${S}/mediactl.sh position {}")
+      (box :space-evenly false
+        (label :class "m-time" :hexpand true :xalign 0
+               :text "${formattime(media_pos, '%M:%S', 'UTC')}")
+        (label :class "m-time" :text "-${formattime(media.length > media_pos ? media.length - media_pos : 0, '%M:%S', 'UTC')}")))
+    (centerbox
+      (box :halign "start"
+        (button :class "m-btn small ${media.shuffle ? 'on' : ''}" :onclick "${S}/mediactl.sh shuffle"
+          (icon :name "shuffle")))
+      (box :class "m-ctl" :space-evenly false :spacing 18 :halign "center"
+        (button :class "m-btn" :onclick "${S}/mediactl.sh previous" (icon :name "skip_previous"))
+        (button :class "m-btn play" :onclick "${S}/mediactl.sh play-pause"
+          (icon :name {media.status == "Playing" ? "pause" : "play_arrow"}))
+        (button :class "m-btn" :onclick "${S}/mediactl.sh next" (icon :name "skip_next")))
+      (box :halign "end"
+        (button :class "m-btn small ${media.loop != 'None' ? 'on' : ''}" :onclick "${S}/mediactl.sh loop"
+          (icon :name {media.loop == "Track" ? "repeat_one" : "repeat"}))))
+    (box :class "m-vol" :space-evenly false :spacing 10 :visible {media.vol >= 0}
+      (eventbox :onclick "${S}/mediactl.sh vol ${media.vol > 0 ? 0 : 50}"
+        (icon :name {media.vol == 0 ? "volume_off" : media.vol < 40 ? "volume_down" : "volume_up"}))
+      (scale :class "slider" :hexpand true :min 0 :max 101 :value {media.vol}
+             :onchange "${S}/mediactl.sh vol {}")
+      (label :class "m-time" :text "${media.vol}%"))))
+
+(defwindow music
+  :monitor 0
+  :namespace "eww-popup"
+  :geometry (geometry :x "10px" :y "8px" :width "460px" :anchor "top left")
+  :stacking "overlay"
+  :exclusive false
+  :focusable false
+  (music))
+
+;; ═════════════════════════ CALENDAR POPUP ═════════════════════════
+(defwidget cal []
+  (box :class "popup cal" :orientation "v" :space-evenly false :spacing 10
+    (label :class "cal-head" :xalign 0 :text date_long)
+    (calendar :class "calendar" :show-week-numbers false)))
+
+(defwindow calendar
+  :monitor 0
+  :namespace "eww-popup"
+  :geometry (geometry :x "0px" :y "8px" :width "380px" :anchor "top center")
+  :stacking "overlay"
+  :exclusive false
+  :focusable "ondemand"
+  (cal))
+
+;; ═════════════════════════ DOCKER POPUP ═════════════════════════
+(defwidget docker-row [c]
+  (box :class "dk-row ${c.state}" :space-evenly false :spacing 10
+    (label :class "dk-dot" :valign "start" :text "●")
+    (box :orientation "v" :space-evenly false :hexpand true
+      (box :space-evenly false :spacing 6
+        (label :class "dk-name" :xalign 0 :hexpand true :limit-width 26 :text {c.name})
+        (label :class "dk-stat" :visible {c.cpu != ""} :text "${c.cpu} • ${c.mem}"))
+      (label :class "dk-img" :xalign 0 :limit-width 40 :text "${c.image}${c.ports != '' ? '  •  ' + c.ports : ''}")
+      (label :class "dk-status" :xalign 0 :text {c.status}))
+    (box :class "dk-actions" :space-evenly false :spacing 2 :valign "center"
+      (button :class "dk-btn" :visible {c.state == "running"} :tooltip {tr.logs}
+              :onclick "${S}/docker.py act logs ${c.id} &" (icon :name "article"))
+      (button :class "dk-btn" :visible {c.state == "running"} :tooltip {tr.restart}
+              :onclick "${S}/docker.py act restart ${c.id} &" (icon :name "restart_alt"))
+      (button :class "dk-btn stop" :visible {c.state == "running"} :tooltip {tr.stop}
+              :onclick "${S}/docker.py act stop ${c.id} &" (icon :name "stop_circle"))
+      (button :class "dk-btn start" :visible {c.state != "running"} :tooltip {tr.start}
+              :onclick "${S}/docker.py act start ${c.id} &" (icon :name "play_circle")))))
+
+(defwidget docker-pop []
+  (box :class "popup docker-pop" :orientation "v" :space-evenly false :spacing 12
+    (box :space-evenly false :spacing 10
+      (icon :name "deployed_code" :class "hdr-icon")
+      (label :class "pop-title" :hexpand true :xalign 0 :text {tr.containers})
+      (label :class "n-badge" :text "${dockerinfo.running}/${dockerinfo.total}"))
+    (scroll :vscroll true :hscroll false :height 300
+      (box :orientation "v" :space-evenly false :spacing 8
+        (for c in {arraylength(dockerstats.items) > 0 ? dockerstats.items : dockerinfo.items}
+          (docker-row :c c))))))
+
+(defwindow docker
+  :monitor 0 :namespace "eww-popup"
+  :geometry (geometry :x "330px" :y "8px" :width "460px" :anchor "top right")
+  :stacking "overlay" :exclusive false :focusable false
+  (docker-pop))
+
+;; ═════════════════════════ WEATHER POPUP ═════════════════════════
+(defwidget weather-pop []
+  (box :class "popup weather-pop" :orientation "v" :space-evenly false :spacing 14
+    (box :space-evenly false :spacing 16
+      (label :class "icon w-big" :text {forecast.now.icon ?: weather.icon})
+      (box :orientation "v" :space-evenly false :valign "center" :hexpand true
+        (label :class "w-temp" :xalign 0 :text "${forecast.now.temp ?: '--'}°")
+        (label :class "w-desc" :xalign 0 :limit-width 28 :text {forecast.now.desc ?: ""})
+        (label :class "w-city" :xalign 0 :text {forecast.city ?: ""}))
+      (box :class "w-facts" :orientation "v" :space-evenly false :spacing 4 :valign "center"
+        (box :space-evenly false :spacing 6 (icon :name "thermostat") (label :text "${tr.feels} ${forecast.now.feels ?: '--'}°"))
+        (box :space-evenly false :spacing 6 (icon :name "air") (label :text "${forecast.now.wind ?: '--'} ${tr.kmh}"))
+        (box :space-evenly false :spacing 6 (icon :name "humidity_percentage") (label :text "${forecast.now.humidity ?: '--'}%"))))
+    (box :class "card w-hours" :space-evenly true
+      (for h in {forecast.hours ?: []}
+        (box :orientation "v" :space-evenly false :spacing 4
+          (label :class "wh-time" :text {h.time})
+          (label :class "icon wh-icon" :text {h.icon})
+          (label :class "wh-temp" :text "${h.temp}°")
+          (label :class "wh-rain" :text "${h.rain}%"))))
+    (box :orientation "v" :space-evenly false :spacing 6
+      (for d in {forecast.days ?: []}
+        (box :class "card w-day" :space-evenly false :spacing 12
+          (label :class "wd-day" :xalign 0 :text {d.day})
+          (label :class "icon wd-icon" :text {d.icon})
+          (label :class "wd-desc" :xalign 0 :hexpand true :limit-width 26 :text {d.desc})
+          (label :class "wd-max" :text "${d.max}°")
+          (label :class "wd-min" :text "${d.min}°"))))))
+
+(defwindow weatherpop
+  :monitor 0 :namespace "eww-popup"
+  :geometry (geometry :x "420px" :y "8px" :width "460px" :anchor "top right")
+  :stacking "overlay" :exclusive false :focusable false
+  (weather-pop))
+
+;; ═════════════════════════ SOUND POPUP ═════════════════════════
+(defvar AP "@HOME@/.local/bin/amber-panel --eww-audio")
+
+(defwidget snd-dev [d cmd]
+  (button :class "snd-dev ${d.default ? 'active' : ''}" :onclick "${AP} ${cmd} '${d.name}' &" :tooltip {d.desc}
+    (box :space-evenly false :spacing 10
+      (icon :name {d.icon})
+      (label :class "snd-dev-name" :xalign 0 :hexpand true :limit-width 34 :text {d.desc})
+      (icon :class "snd-check" :name {d.default ? "check_circle" : "radio_button_unchecked"}))))
+
+(defwidget snd-app [a]
+  (box :class "snd-app ${a.muted ? 'muted' : ''}" :orientation "v" :space-evenly false :spacing 4
+    (box :space-evenly false :spacing 10
+      (image :class "snd-app-icon" :icon {a.icon} :icon-size "large-toolbar")
+      (box :orientation "v" :space-evenly false :hexpand true
+        (label :class "snd-app-name" :xalign 0 :limit-width 30 :text {a.name})
+        (label :class "snd-app-media" :xalign 0 :limit-width 40 :visible {a.media != "" && a.media != a.name}
+               :text "${a.media}${a.sink != '' ? '  •  ' + a.sink : ''}")))
+    (box :class "slider-row ${a.muted ? 'muted' : ''}" :space-evenly false :spacing 10
+      (button :class "sl-icon" :onclick "${AP} app-mute ${a.id}"
+        (icon :name {a.muted ? "volume_off" : a.vol < 35 ? "volume_down" : "volume_up"}))
+      (scale :class "slider" :hexpand true :min 0 :max 101 :value {a.vol} :onchange "${AP} app-vol ${a.id} {}")
+      (label :class "sl-val" :text "${a.vol}%"))))
+
+(defwidget sound-pop []
+  (box :class "popup sound-pop" :orientation "v" :space-evenly false :spacing 12
+    (box :space-evenly false :spacing 10
+      (icon :name "volume_up" :class "hdr-icon")
+      (label :class "pop-title" :hexpand true :xalign 0 :text {tr.sound})
+      (button :class "n-clear" :onclick "${S}/popup.sh sound; pavucontrol &" :tooltip {tr.snd_more}
+        (icon :name "tune")))
+    (box :class "card" :orientation "v" :space-evenly false :spacing 8
+      (slider :icon {volume.muted ? "volume_off" : "volume_up"} :value {volume.vol} :muted {volume.muted}
+              :onchange "${S}/volume.sh set {}" :onmute "${S}/volume.sh mute" :tip {tr.sound})
+      (slider :icon {volume.micmuted ? "mic_off" : "mic"} :value {volume.mic} :muted {volume.micmuted}
+              :onchange "${S}/volume.sh mic-set {}" :onmute "${S}/volume.sh mic-mute" :tip {tr.mic}))
+    (label :class "snd-sec" :xalign 0 :text {tr.snd_out})
+    (box :orientation "v" :space-evenly false :spacing 4
+      (for d in {audio.sinks} (snd-dev :d d :cmd "sink")))
+    (label :class "snd-sec" :xalign 0 :text {tr.snd_in})
+    (box :orientation "v" :space-evenly false :spacing 4
+      (for d in {audio.sources} (snd-dev :d d :cmd "source")))
+    (label :class "snd-sec" :xalign 0 :text {tr.snd_apps})
+    (label :class "n-empty" :visible {arraylength(audio.apps) == 0} :text {tr.snd_none})
+    (box :orientation "v" :space-evenly false :spacing 10
+      (for a in {audio.apps} (snd-app :a a)))))
+
+(defwindow sound
+  :monitor 0 :namespace "eww-popup"
+  :geometry (geometry :x "150px" :y "8px" :width "400px" :anchor "top right")
+  :stacking "overlay" :exclusive false :focusable false
+  (sound-pop))
+
+;; ═════════════════════════ CLIPBOARD POPUP ═════════════════════════
+(defwidget clip-pop []
+  (box :class "popup clip-pop" :orientation "v" :space-evenly false :spacing 12
+    (box :space-evenly false :spacing 10
+      (icon :name "content_paste" :class "hdr-icon")
+      (label :class "pop-title" :hexpand true :xalign 0 :text {tr.clipboard})
+      (button :class "n-clear" :onclick "${S}/clip.py wipe"
+        (box :space-evenly false :spacing 4 (icon :name "delete_sweep") (label :text {tr.clear}))))
+    (scroll :vscroll true :hscroll false :height 440
+      (box :orientation "v" :space-evenly false :spacing 6
+        (label :class "n-empty" :visible {clips.count == 0} :text {tr.empty})
+        (for c in {clips.items}
+          (box :class "clip-row" :space-evenly false :spacing 8
+            (button :class "clip-main" :hexpand true :onclick "${S}/clip.py copy ${c.id} &" :tooltip {tr.click_copy}
+              (box :space-evenly false :spacing 10
+                (box :visible {c.img != ""} :class "clip-thumb" :width 64 :height 40
+                     :style "background-image: url('${c.img}');")
+                (label :class "clip-text" :xalign 0 :hexpand true :wrap true :limit-width 90
+                       :text {c.img != "" ? "${tr.image} ${c.size}" : c.text})))
+            (button :class "n-close" :valign "center" :tooltip {tr.delete} :onclick "${S}/clip.py delete ${c.id}"
+              (icon :name "close"))))))))
+
+(defwindow clip
+  :monitor 0 :namespace "eww-popup"
+  :geometry (geometry :x "60px" :y "8px" :width "420px" :anchor "top right")
+  :stacking "overlay" :exclusive false :focusable false
+  (clip-pop))
+
+;; ═════════════════════════ DASHBOARD (Super+Z) ═════════════════════════
+(defwidget big-ring [value label sub icon warn]
+  (box :class "bring" :orientation "v" :space-evenly false :spacing 6
+    (overlay
+      (circular-progress :class "bring-c ${warn ? 'warn' : ''}" :width 78 :height 78
+                         :value {value > 100 ? 100 : value} :thickness 7 :start-at 75 :clockwise true)
+      (box :orientation "v" :space-evenly false :valign "center" :halign "center"
+        (label :class "icon bring-icon" :text icon)
+        (label :class "bring-val" :text "${round(value, 0)}%")))
+    (label :class "bring-label" :text label)
+    (label :class "bring-sub" :text sub)))
+
+(defwidget folder [name icon path]
+  (button :class "fold" :onclick "{ @HOME@/.local/bin/amber-files '${path}' || xdg-open '${path}'; } >/dev/null 2>&1 & ${S}/popup.sh dashboard"
+    (box :space-evenly false :spacing 10
+      (label :class "icon" :text icon)
+      (label :xalign 0 :text name))))
+
+(defwidget dash-power [action icon]
+  (button :class "dpw ${action} ${power_confirm == action ? 'confirm' : ''}"
+          :tooltip {power_confirm == action ? tr.press_again : action}
+          :onclick {power_confirm == action
+                    ? "${S}/popup.sh dashboard; ${S}/toggles.sh power ${action}; @HOME@/.local/bin/eww update power_confirm=''"
+                    : action == "lock" ? "${S}/popup.sh dashboard; ${S}/toggles.sh power lock"
+                    : "@HOME@/.local/bin/eww update power_confirm=${action}"}
+    (label :class "icon" :text {power_confirm == action ? "check" : icon})))
+
+(defwidget dashboard []
+  (box :class "dash" :orientation "v" :space-evenly false :spacing 12
+    ;; ── row 1 ──
+    (box :space-evenly false :spacing 12
+      ;; profile
+      (box :class "tile profile" :orientation "v" :space-evenly false :spacing 10 :width 250
+        (box :class "avatar" :halign "center" :width 120 :height 120
+             :style {sysinfo.avatar != "" ? "background-image: url('${sysinfo.avatar}');" : ""}
+          (label :class "avatar-letter" :visible {sysinfo.avatar == ""} :text {sysinfo.initial}))
+        (label :class "p-name" :text {sysinfo.user})
+        (label :class "p-host" :text "@${sysinfo.host}")
+        (box :class "p-facts" :orientation "v" :space-evenly false :spacing 3
+          (label :xalign 0 :text "  kernel   ${sysinfo.kernel}")
+          (label :xalign 0 :text "  pkgs     ${sysinfo.pkgs}")
+          (label :xalign 0 :text "  uptime   ${sysinfo.uptime}")))
+      ;; weather
+      (box :class "tile dweather" :orientation "v" :space-evenly false :spacing 8 :hexpand true
+        (box :space-evenly false :spacing 18
+          (label :class "icon dw-icon" :text {forecast.now.icon ?: weather.icon})
+          (box :orientation "v" :space-evenly false :valign "center"
+            (label :class "dw-temp" :xalign 0 :text "${forecast.now.temp ?: '--'}°C")
+            (label :class "dw-feels" :xalign 0 :text "${tr.feels_like} ${forecast.now.feels ?: '--'}°")))
+        (label :class "dw-desc" :xalign 0 :text {forecast.days[0].desc ?: (forecast.now.desc ?: "")})
+        (label :class "dw-phrase" :xalign 0 :wrap true
+               :text {(forecast.now.temp ?: 10) <= 0 ? tr.w_cold :
+                      (forecast.now.temp ?: 10) < 12 ? tr.w_cool :
+                      (forecast.now.temp ?: 10) < 24 ? tr.w_nice : tr.w_hot})
+        (box :class "dw-days" :space-evenly true :valign "end" :vexpand true
+          (for d in {forecast.days ?: []}
+            (box :orientation "v" :space-evenly false :spacing 2
+              (label :class "dwd-day" :text {d.day})
+              (label :class "icon dwd-icon" :text {d.icon})
+              (label :class "dwd-t" :text "${d.max}° / ${d.min}°")))))
+      ;; power column
+      (box :class "pcol" :orientation "v" :spacing 12 :width 72
+        (button :class "dpw awake ${toggles.awake ?: false ? 'active' : ''}"
+                :tooltip {toggles.awake ?: false ? tr.awake_on : tr.awake_off}
+                :timeout "3s"
+                :onclick "${S}/toggles.sh awake; sleep 0.3; @HOME@/.local/bin/eww update toggles=\"$(${S}/toggles.sh status)\""
+          (label :class "icon" :text {toggles.awake ?: false ? "coffee" : "bedtime_off"}))
+        (dash-power :action "lock"     :icon "lock")
+        (dash-power :action "suspend"  :icon "bedtime")
+        (dash-power :action "reboot"   :icon "restart_alt")
+        (dash-power :action "poweroff" :icon "power_settings_new")))
+    ;; ── row 2 ──
+    (box :space-evenly false :spacing 12
+      ;; folders
+      (box :class "tile folders" :orientation "v" :space-evenly false :spacing 4 :width 250
+        (label :class "tile-title" :xalign 0 :text {tr.folders})
+        (folder :name {tr.f_home}  :icon "home"            :path "@HOME@")
+        (folder :name {tr.f_downloads}  :icon "download"        :path "@HOME@/Downloads")
+        (folder :name {tr.f_documents} :icon "description"     :path "@HOME@/Documents")
+        (folder :name {tr.f_pictures}  :icon "image"           :path "@HOME@/Pictures")
+        (folder :name {tr.f_videos}     :icon "movie"           :path "@HOME@/Videos"))
+      ;; resources
+      (box :class "tile dres" :orientation "v" :space-evenly false :spacing 10 :hexpand true
+        (button :class "tile-title-btn" :onclick "${S}/popup.sh dashboard; @HOME@/.local/bin/amber-panel --page tasks &"
+                :tooltip {tr.open_tasks}
+          (label :class "tile-title" :xalign 0 :text "${tr.system}  ›"))
+        (box :space-evenly true :spacing 8
+          (big-ring :value {EWW_CPU.avg} :label "CPU" :icon "planner_review"
+                    :sub "${round(EWW_TEMPS[cpu_temp_key] ?: 0, 0)}°C" :warn {(EWW_TEMPS[cpu_temp_key] ?: 0) >= 90})
+          (big-ring :value {EWW_RAM.used_mem_perc} :label "RAM" :icon "memory"
+                    :sub "${round(EWW_RAM.used_mem / 1073741824, 1)} GB" :warn {EWW_RAM.used_mem_perc >= 90})
+          (big-ring :value {gpu.util} :label "GPU" :icon "monitor"
+                    :sub "${gpu.temp}°C • ${gpu.power} W" :warn {gpu.temp >= 83})
+          (big-ring :value {gpu.mem * 100 / gpu.memtotal} :label "VRAM" :icon "memory_alt"
+                    :sub "${round(gpu.mem / 1024, 1)} GB" :warn false)))
+      ;; music
+      (box :class "tile dmusic" :orientation "v" :space-evenly false :spacing 10 :width 300
+        (box :space-evenly false :spacing 12
+          (box :class "cover" :width 96 :height 96
+               :style {media.art != "" ? "background-image: url('${media.art}');" : ""}
+            (label :class "icon cover-ph" :visible {media.art == ""} :text "music_note"))
+          (box :orientation "v" :space-evenly false :valign "center" :spacing 4
+            (label :class "m-title" :xalign 0 :limit-width 16 :text {media.title != "" ? media.title : tr.silence})
+            (label :class "m-artist" :xalign 0 :limit-width 20 :text {media.artist})
+            (label :class "viz" :xalign 0 :visible {media.status == "Playing"} :text cava)))
+        (box :class "m-ctl" :space-evenly false :spacing 18 :halign "center"
+          (button :class "m-btn" :onclick "${S}/mediactl.sh previous" (icon :name "skip_previous"))
+          (button :class "m-btn play" :onclick "${S}/mediactl.sh play-pause"
+            (icon :name {media.status == "Playing" ? "pause" : "play_arrow"}))
+          (button :class "m-btn" :onclick "${S}/mediactl.sh next" (icon :name "skip_next")))
+        (scale :class "m-progress" :min 0 :max {media.length > 0 ? media.length : 1}
+               :value {media_pos} :onchange "${S}/mediactl.sh position {}")))
+    ;; ── row 3 ──
+    (box :space-evenly false :spacing 12
+      (box :class "tile quote" :orientation "v" :space-evenly false :spacing 6 :hexpand true
+        (label :class "q-text" :xalign 0 :wrap true :text "«${quote.text}»")
+        (label :class "q-author" :xalign 1 :text "— ${quote.author}"))
+      (button :class "tile mini" :width 150 :onclick "${S}/popup.sh dashboard; @HOME@/.local/bin/amber-panel --wallpapers &"
+        (box :orientation "v" :space-evenly false :spacing 4
+          (label :class "icon" :text "wallpaper")
+          (label :text {tr.wallpapers})))
+      (button :class "tile mini ${dockerinfo.running > 0 ? 'on' : ''}" :width 150
+              :onclick "${S}/popup.sh docker"
+        (box :orientation "v" :space-evenly false :spacing 4
+          (label :class "icon" :text "deployed_code")
+          (label :text "Docker: ${dockerinfo.running}/${dockerinfo.total}")))
+      (button :class "tile mini" :width 150
+              :onclick "${S}/popup.sh dashboard; @HOME@/.local/bin/amber-panel --page overview &"
+        (box :orientation "v" :space-evenly false :spacing 4
+          (label :class "icon" :text "tune")
+          (label :text {tr.panel}))))))
+
+(defwindow dashboard
+  :monitor 0 :namespace "eww-popup"
+  :geometry (geometry :x "0px" :y "0px" :width "980px" :anchor "center")
+  :stacking "overlay" :exclusive false :focusable false
+  (dashboard))
