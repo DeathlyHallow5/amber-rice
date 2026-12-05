@@ -1,83 +1,84 @@
 # Amber
 
-Тёплый «янтарный» райс для **Hyprland** на Arch Linux: свой лаунчер, панель управления, уведомления,
-обои, экран блокировки и входа — всё написано на Rust (GTK4), без Quickshell и AGS.
-Работает на ПК и ноутбуках, интерфейс на русском, английском и польском.
+**English** · [Русский](README.ru.md) · [Polski](README.pl.md)
 
-- **Всё своё и быстрое.** Лаунчер с калькулятором и командами, Alt+Tab с живыми превью, панель управления,
-  уведомления с OSD, файловый менеджер, пипетка, скриншоты с распознаванием текста — нативные программы на Rust.
-- **Один установщик для ПК и ноутбуков.** Сам находит батарею, видеокарту (в том числе гибридную NVIDIA),
-  раскладки и мониторы. Необязательное спрашивает — ставишь только то, что нужно.
-- **Не страшно попробовать.** Всё, что заменяется, сохраняется; `./restore.sh` возвращает систему как было.
-- **Живые обои.** Шейдеры и видео с аппаратным декодированием; ставятся на паузу, когда их не видно.
-- **Игровой режим.** В играх сам выключает анимации, размытие и тени.
-- **Обновления не ломают твоё.** Свои настройки живут в `~/.config/hypr/local/`, установщик их не трогает.
+A warm amber rice for **Hyprland** on Arch Linux: its own launcher, control panel, notifications,
+wallpapers, lock and login screens — all written in Rust (GTK4), no Quickshell or AGS.
+Works on desktops and laptops; the interface speaks English, Russian and Polish.
 
-*A warm amber rice for Hyprland on Arch Linux — launcher, control panel, notifications, wallpapers,
-lock and login screens, all written in Rust/GTK4. Desktops and laptops; Russian, English and Polish UI.
-English quick start is [below](#english).*
+- **Native and fast.** Launcher with a calculator and commands, Alt+Tab with live previews, control panel,
+  notifications with OSD, file manager, colour picker, screenshots with text recognition — native Rust programs.
+- **One installer for desktops and laptops.** Detects the battery, GPU (including hybrid NVIDIA),
+  keyboard layouts and monitors. Optional parts are asked for — you install only what you need.
+- **Safe to try.** Everything that gets replaced is backed up; `./restore.sh` puts your system back as it was.
+- **Live wallpapers.** Shaders and hardware-decoded video; paused while they're hidden.
+- **Game mode.** Turns animations, blur and shadows off by itself while a game is running.
+- **Updates keep your stuff.** Your own settings live in `~/.config/hypr/local/`; the installer never touches them.
 
-![Рабочий стол Amber](docs/screenshots/desktop.webp)
+![Amber desktop](docs/screenshots/desktop.webp)
 
-![Рабочие столы и панель](docs/screenshots/workspaces.gif)
+![Workspaces and dashboard](docs/screenshots/workspaces.gif)
 
-![Alt+Tab с живыми превью](docs/screenshots/alttab.gif)
+![Alt+Tab with live previews](docs/screenshots/alttab.gif)
 
-## Скриншоты
+## Screenshots
 
 | | |
 |---|---|
-| ![Лаунчер](docs/screenshots/launcher.webp) Лаунчер (Super) | ![Окна](docs/screenshots/windows.webp) Окна: Amber Files и foot |
-| ![Панель](docs/screenshots/dashboard.webp) Панель (Super+Z) | ![Уведомления](docs/screenshots/center.webp) Уведомления и быстрые настройки (Super+N) |
-| ![Alt+Tab](docs/screenshots/alttab.webp) Alt+Tab | ![Обзор окон](docs/screenshots/overview.webp) Обзор окон (Super+Tab) |
-| ![Пипетка](docs/screenshots/color.webp) Пипетка (Super+Shift+C) | ![Буфер обмена](docs/screenshots/clipboard.webp) История буфера (Super+V) |
-| ![Обои](docs/screenshots/wallpapers.webp) Выбор обоев (Ctrl+Super+T) | ![Клавиши](docs/screenshots/keys.webp) Шпаргалка клавиш (Super+/) |
-| ![Райс](docs/screenshots/panel-rice.webp) Панель управления → Райс | ![Терминал](docs/screenshots/panel-terminal.webp) Панель управления → Терминал |
-| ![Музыка](docs/screenshots/music.webp) Плеер (Super+M) | ![Экран входа](docs/screenshots/greeter.webp) Экран входа Amber Greet |
+| ![Launcher](docs/screenshots/launcher.webp) Launcher (Super) | ![Windows](docs/screenshots/windows.webp) Windows: Amber Files and foot |
+| ![Dashboard](docs/screenshots/dashboard.webp) Dashboard (Super+Z) | ![Notifications](docs/screenshots/center.webp) Notifications and quick settings (Super+N) |
+| ![Alt+Tab](docs/screenshots/alttab.webp) Alt+Tab | ![Overview](docs/screenshots/overview.webp) Window overview (Super+Tab) |
+| ![Colour picker](docs/screenshots/color.webp) Colour picker (Super+Shift+C) | ![Clipboard](docs/screenshots/clipboard.webp) Clipboard history (Super+V) |
+| ![Wallpapers](docs/screenshots/wallpapers.webp) Wallpaper picker (Ctrl+Super+T) | ![Keys](docs/screenshots/keys.webp) Keybinding cheat sheet (Super+/) |
+| ![Rice](docs/screenshots/panel-rice.webp) Control panel → Rice | ![Terminal](docs/screenshots/panel-terminal.webp) Control panel → Terminal |
+| ![Music](docs/screenshots/music.webp) Player (Super+M) | ![Login screen](docs/screenshots/greeter.webp) Amber Greet login screen |
 
-<details><summary>Ещё: лаунчер в движении и тема GRUB</summary>
+<sub>The screenshots show the Russian interface; English and Polish are built in.</sub>
 
-![Лаунчер](docs/screenshots/launcher.gif)
+<details><summary>More: the launcher in motion and the GRUB theme</summary>
+
+![Launcher](docs/screenshots/launcher.gif)
 
 ![GRUB](system/grub/preview.png)
 
 </details>
 
-## Что внутри
+## What's inside
 
-| Программа | Что делает |
+| Program | What it does |
 |---|---|
-| **amber-panel** | лаунчер (Super), Alt+Tab с превью, выбор обоев, шпаргалка клавиш (Super+/), панель управления (Super+I): обзор системы, задачи, звук, сеть и Wi-Fi, пакеты, диски, безопасность, настройки райса |
-| **amber-notify** | уведомления, OSD громкости и яркости, предупреждения о заряде батареи |
-| **amber-wall** | обои: картинки, видео (аппаратное декодирование) и живые шейдеры; пауза, когда обоев не видно |
-| **amber-desk** | виджеты рабочего стола: плеер и заметки *(по желанию)* |
-| **amber-files** | файловый менеджер *(по желанию)* |
-| **amber-tools** | скриншоты, пипетка (HEX/RGB/HSL/OKLCH, оттенки, история), распознавание текста, история буфера, обзор окон, запись экрана |
-| **amber-lock** | экран блокировки |
-| **amber-greet** | экран входа для greetd *(по желанию)* |
-| **eww** | верхний бар и всплывающие панели (погода, музыка, уведомления, календарь, Docker) |
+| **amber-panel** | launcher (Super), Alt+Tab with previews, wallpaper picker, keybinding cheat sheet (Super+/), control panel (Super+I): system overview, tasks, sound, network and Wi-Fi, packages, disks, security, rice settings |
+| **amber-notify** | notifications, volume and brightness OSD, low-battery warnings |
+| **amber-wall** | wallpapers: images, video (hardware decoding) and live shaders; paused when hidden |
+| **amber-desk** | desktop widgets: player and notes *(optional)* |
+| **amber-files** | file manager *(optional)* |
+| **amber-tools** | screenshots, colour picker (HEX/RGB/HSL/OKLCH, shades, history), text recognition, clipboard history, window overview, screen recording |
+| **amber-lock** | lock screen |
+| **amber-greet** | login screen for greetd *(optional)* |
+| **eww** | top bar and pop-up panels (weather, music, notifications, calendar, Docker) |
 
-Плюс терминал foot, тёмная GTK-тема и курсор Bibata; по желанию — fish + starship + fastfetch,
-mpv с интерфейсом uosc, визуализатор cava и тема GRUB.
+Plus the foot terminal, a dark GTK theme and the Bibata cursor; optionally fish + starship + fastfetch,
+mpv with the uosc interface, the cava visualizer and a GRUB theme.
 
-### ПК и ноутбуки
+### Desktops and laptops
 
-Установщик сам определяет ноутбук (по батарее) и видеокарту. На ноутбуке дополнительно включаются:
-клавиши яркости и подсветки клавиатуры, жесты тачпада (3 пальца — рабочие столы и обзор окон),
-крышка (с внешним монитором гасит встроенный экран), значок батареи в баре и предупреждения о заряде.
+The installer detects a laptop (by its battery) and the GPU. On a laptop it also enables
+brightness and keyboard-backlight keys, touchpad gestures (3 fingers — workspaces and window overview),
+lid handling (with an external monitor connected, the built-in screen turns off), a battery icon in the bar
+and low-battery warnings.
 
-### Модули
+### Modules
 
-- **Alt+Tab** — держишь Alt, листаешь окна с превью, отпускаешь — переключился.
-- **Игровой режим** — включается сам, пока открыта игра (Steam, gamescope, Wine, Minecraft…),
-  или по Super+G: выключает анимации, размытие и тени ради задержки и FPS.
+- **Alt+Tab** — hold Alt, flip through windows with previews, release to switch.
+- **Game mode** — turns on by itself while a game is open (Steam, gamescope, Wine, Minecraft…),
+  or with Super+G: disables animations, blur and shadows for lower latency and higher FPS.
 
-Модули выбираются при установке. Передумал — запусти `./install.sh` ещё раз
-или напиши в `~/.config/hypr/local/hardware.lua`: `amber.modules.alttab = false`.
+Modules are chosen during installation. Changed your mind? Run `./install.sh` again
+or put `amber.modules.alttab = false` into `~/.config/hypr/local/hardware.lua`.
 
-## Установка
+## Installation
 
-Нужен Arch Linux (или производный) и Hyprland **0.57+** (конфиг на Lua).
+You need Arch Linux (or a derivative) and Hyprland **0.57+** (Lua config).
 
 ```sh
 git clone https://github.com/DeathlyHallow5/amber-rice ~/amber-rice
@@ -85,119 +86,100 @@ cd ~/amber-rice
 ./install.sh
 ```
 
-Сначала установщик задаёт все вопросы, потом ставит сам — можно отойти, пока идёт сборка.
+The installer asks all its questions first, then works on its own — you can walk away while it builds.
 
-**Что спросит.** Основа ставится всегда (Hyprland, бар, лаунчер и панель, уведомления, обои,
-скриншоты и запись, пипетка, экран блокировки). Остальное — по желанию:
+**What it asks.** The core is always installed (Hyprland config, bar, launcher and control panel, notifications,
+wallpapers, screenshots and recording, colour picker, lock screen). The rest is up to you:
 
-| Часть | По умолчанию |
+| Part | Default |
 |---|---|
-| Alt+Tab с превью, игровой режим | да |
-| Виджеты рабочего стола, Amber Files | да |
-| Оформление терминала: fish + starship + fastfetch | да (иначе foot запустит твою оболочку) |
-| mpv + uosc, визуализатор cava, распознавание текста (tesseract) | да |
-| Bluetooth | да, если есть адаптер |
-| Живые обои по умолчанию | да на ПК, нет на ноутбуке (вместо них — та же картинка) |
-| Экран входа Amber Greet, тема GRUB (нужен sudo) | нет |
+| Alt+Tab with previews, game mode | yes |
+| Desktop widgets, Amber Files | yes |
+| Terminal look: fish + starship + fastfetch | yes (otherwise foot starts your own shell) |
+| mpv + uosc, cava visualizer, text recognition (tesseract) | yes |
+| Bluetooth | yes, if there is an adapter |
+| Live wallpaper by default | yes on desktops, no on laptops (you get the same picture, without animation) |
+| Amber Greet login screen, GRUB theme (need sudo) | no |
 
-Выбор запоминается в `~/.config/amber/install.conf`: при обновлении установщик покажет его и спросит, оставить ли.
+Your choice is saved to `~/.config/amber/install.conf`; next time the installer shows it and asks whether to keep it.
 
-**Что сделает.**
+**What it does.**
 
-1. поставит недостающие пакеты (`pacman`, AUR не нужен);
-2. скачает шрифты (Material Symbols, Rubik, Google Sans Flex) и курсор Bibata;
-3. соберёт программы Amber и бар eww (Rust, несколько минут);
-4. скопирует конфиги — **всё, что заменяется, сохраняется** в `~/.local/share/amber/backups/<время>/`;
-5. создаст `~/.config/hypr/local/hardware.lua` под твою машину (ноутбук/ПК, видеокарта, раскладки, мониторы);
-6. если выбрано — поставит Amber Greet и тему GRUB.
+1. installs missing packages (`pacman`, no AUR needed);
+2. downloads fonts (Material Symbols, Rubik, Google Sans Flex) and the Bibata cursor;
+3. builds the Amber programs and the eww bar (Rust, a few minutes);
+4. copies the configs — **everything it replaces is backed up** to `~/.local/share/amber/backups/<time>/`;
+5. creates `~/.config/hypr/local/hardware.lua` for your machine (laptop/desktop, GPU, layouts, monitors);
+6. if chosen, installs Amber Greet and the GRUB theme.
 
-Флаги: `--yes` (без вопросов), `--with greeter,grub` / `--without desk,mpv` (части: `alttab gamemode desk files
-term mpv cava ocr bluetooth livewall greeter grub`), `--profile pc|laptop`, `--configs-only` (без пакетов и сборки).
+Flags: `--yes` (no questions), `--with greeter,grub` / `--without desk,mpv` (parts: `alttab gamemode desk files
+term mpv cava ocr bluetooth livewall greeter grub`), `--profile pc|laptop`, `--configs-only` (no packages, no build).
 
-После установки войди в сеанс **Hyprland**. Все клавиши — **Super+/**.
+After installing, log into a **Hyprland** session. All keys: **Super+/**.
+The interface language follows your system locale; change it in the control panel (Super+I → Rice).
 
-### Обновление
+### Updating
 
 ```sh
 cd ~/amber-rice && git pull && ./install.sh
 ```
 
-Файлы в `~/.config/hypr/local/` установщик не трогает — свои настройки пиши туда:
+The installer never touches `~/.config/hypr/local/` — keep your own settings there:
 
-- `hardware.lua` — мониторы, раскладки, видеокарта, модули;
-- `user.lua` — всё остальное: свои клавиши, правила окон, `amber.terminal = "kitty"` и т.д.
+- `hardware.lua` — monitors, layouts, GPU, modules;
+- `user.lua` — everything else: your own keys, window rules, `amber.terminal = "kitty"` and so on.
 
-### Откат
+### Rolling back
 
 ```sh
-./restore.sh          # вернуть всё как было до последней установки
-./restore.sh --list   # список резервных копий
+./restore.sh          # undo the last installation
+./restore.sh --list   # list backups
 ```
 
-## Главные клавиши
+## Main keys
 
-| Клавиши | Действие |
+| Keys | Action |
 |---|---|
-| Super | лаунчер (приложения, калькулятор, поиск, команды) |
-| Super + / | все клавиши |
-| Super + I | панель управления |
-| Super + Return / E / W | терминал / файлы / браузер |
-| Super + Q | закрыть окно |
-| Super + 1…0 | рабочие столы (Shift — перенести окно) |
-| Super + Tab | обзор окон |
-| Alt + Tab | переключение окон |
-| Super + Shift + S | скриншот области |
-| Super + Shift + R | запись области (ещё раз — стоп) |
-| Super + V | история буфера обмена |
-| Super + Shift + C | пипетка |
-| Super + Z / N / M | панель / уведомления / музыка |
-| Ctrl + Super + T | обои |
-| Super + G | игровой режим |
-| Super + L | заблокировать |
-| Ctrl + Alt + Delete | меню питания |
-| Ctrl + Space | сменить раскладку |
+| Super | launcher (apps, calculator, search, commands) |
+| Super + / | all keybindings |
+| Super + I | control panel |
+| Super + Return / E / W | terminal / files / browser |
+| Super + Q | close window |
+| Super + 1…0 | workspaces (with Shift — move the window there) |
+| Super + Tab | window overview |
+| Alt + Tab | switch windows |
+| Super + Shift + S | screenshot of an area |
+| Super + Shift + R | record an area (press again to stop) |
+| Super + V | clipboard history |
+| Super + Shift + C | colour picker |
+| Super + Z / N / M | dashboard / notifications / music |
+| Ctrl + Super + T | wallpapers |
+| Super + G | game mode |
+| Super + L | lock |
+| Ctrl + Alt + Delete | power menu |
+| Ctrl + Space | switch keyboard layout |
 
-Обои: положи картинки, видео или шейдеры (`.frag`) в `~/Pictures/Wallpapers` — они появятся в выборе обоев.
+Wallpapers: drop images, videos or shaders (`.frag`) into the `Wallpapers` folder inside your Pictures folder
+(`~/Pictures/Wallpapers`) — they show up in the wallpaper picker.
 
-## Сборка вручную
+## Building by hand
 
 ```sh
-cargo build --release --workspace     # программы Amber → target/release/
+cargo build --release --workspace     # Amber programs → target/release/
 ```
 
-Бар eww собирается из оригинального [elkowar/eww](https://github.com/elkowar/eww) с небольшой правкой
-`third_party/eww/amber.patch` (не запускать второй демон; не падать на меню трея Telegram).
+The eww bar is built from upstream [elkowar/eww](https://github.com/elkowar/eww) with a small patch,
+`third_party/eww/amber.patch` (don't start a second daemon; don't crash on Telegram's tray menu).
 
-## Благодарности
+## Credits
 
-- [Kabanelo_design](https://github.com/Vardagenkali/Kabanelo_design) — идеи для ноутбучной части.
-- [eww](https://github.com/elkowar/eww), [uosc](https://github.com/tomasklaen/uosc) (скачивается при установке),
-  [Bibata](https://github.com/ful1e5/Bibata_Cursor), шрифты Rubik, Google Sans Flex, Material Symbols (OFL / Apache 2.0),
-  JetBrains Mono Nerd Font, шейдеры [cava](https://github.com/karlstav/cava).
-- ASCII-анимации в окнах на гифках — [ascii-requiem](https://github.com/DeathlyHallow5/ascii-requiem)
-  (неоновая галактика и монтаж «art made with code»).
+- [Kabanelo_design](https://github.com/Vardagenkali/Kabanelo_design) — ideas for the laptop part.
+- [eww](https://github.com/elkowar/eww), [uosc](https://github.com/tomasklaen/uosc) (downloaded during installation),
+  [Bibata](https://github.com/ful1e5/Bibata_Cursor), the Rubik, Google Sans Flex and Material Symbols fonts (OFL / Apache 2.0),
+  JetBrains Mono Nerd Font, [cava](https://github.com/karlstav/cava) shaders.
+- The ASCII animations in the windows on the GIFs come from [ascii-requiem](https://github.com/DeathlyHallow5/ascii-requiem)
+  (the neon galaxy and the "art made with code" montage).
 
-## Лицензия
+## License
 
 [MIT](LICENSE).
-
----
-
-## English
-
-Amber is a complete Hyprland desktop for Arch Linux: launcher, Alt+Tab switcher, control panel,
-notifications/OSD, wallpaper engine (images, hardware-decoded video, live shaders), file manager,
-screenshot/recording tools, lock screen and an optional greetd login screen — written in Rust/GTK4,
-plus an eww bar. Laptops get brightness keys, touchpad gestures, lid handling and battery warnings automatically.
-
-```sh
-git clone https://github.com/DeathlyHallow5/amber-rice ~/amber-rice && cd ~/amber-rice && ./install.sh
-```
-
-Requires Hyprland 0.57+ (Lua config). The installer asks all its questions first — which optional parts you want
-(Alt+Tab, game mode, desktop widgets, file manager, fish/starship/fastfetch, mpv, cava, OCR, Bluetooth,
-live wallpaper, login screen, GRUB theme) — remembers the answers, then runs unattended.
-Non-interactive: `./install.sh --yes --without desk,mpv --with greeter`. Everything the installer replaces is backed up;
-`./restore.sh` rolls back. Your own settings go to `~/.config/hypr/local/user.lua` (never overwritten).
-Press **Super+/** for all keybindings. The UI language is picked from your system locale and can be
-changed in the control panel (Super+I → Rice).
